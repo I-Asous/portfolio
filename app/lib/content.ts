@@ -154,6 +154,15 @@ export type Certificate = {
 
 export const certificates: Certificate[] = [
   {
+    date: 'Fall 2026',
+    name: 'AI201: Applications of AI Engineering (Honors)',
+    issuer: 'CodePath',
+    link: {
+      href: '/certificates/codepath-ai201.pdf',
+      label: 'View certificate',
+    },
+  },
+  {
     date: 'Nov 2026',
     name: 'AI Fluency: Framework & Foundations',
     issuer: 'Claude Academy',
@@ -179,11 +188,6 @@ export const certificates: Certificate[] = [
       href: 'https://www.citiprogram.org/verify/?w246c4753-1418-48bf-b506-c55db2c65e82-78084148',
       label: 'Verify credential',
     },
-  },
-  {
-    date: 'In progress',
-    name: 'AI201: Applications of AI Engineering',
-    issuer: 'CodePath',
   },
   {
     date: 'In progress',
