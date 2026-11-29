@@ -115,6 +115,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gridlock',
+    hasCaseStudy: true,
     dateRange: 'Oct 2026',
     name: 'Gridlock - Multi-Agent Specification-Gaming Testbed',
     tagline:
