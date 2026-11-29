@@ -128,6 +128,24 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'chess-coach',
+    hasCaseStudy: true,
+    dateRange: 'Nov 2026',
+    name: 'Chess Coach - CUNY Tech Prep, Cohort 12',
+    tagline:
+      'A chess site with a coach that grades every move and explains why, in plain language.',
+    tech: ['React', 'Three.js', 'FastAPI', 'WebSockets', 'python-chess', 'Stockfish', 'SQLite', 'Docker'],
+    description: [
+      'Built a move coach that grades each move by the drop in win chance (Stockfish, Lichess curve) and explains it with board-reading rules: hanging pieces, forks, threats, development, plus tactics, opening theory and master stats from four Lichess datasets.',
+      'Shipped seven practice bots from ~400 to ~3200, weighted sampling over Stockfish’s top moves below its 1320 Elo floor, and server-validated online games over WebSockets with live chat and seat reclaim on refresh.',
+      'Wrote a 3D chess rules engine for two variants (5×5×5 Raumschach and an 8×8×3 variant of our own) with an alpha-beta bot in a Web Worker, deployed as one Docker container on Render.',
+    ],
+    link: {
+      href: 'https://chess-coach-kkzq.onrender.com',
+      label: 'Play it live',
+    },
+  },
+  {
     slug: 'where-assets-can-stand',
     dateRange: 'Oct 2026',
     name: 'Where Assets Can Stand - NYC Department of Transportation',
