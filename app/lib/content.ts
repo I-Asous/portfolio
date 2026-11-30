@@ -2,7 +2,7 @@
 // layout so a redesign only has to change presentation.
 
 export const bio =
-  "I'm Islam, a Hunter College computer science student graduating in December 2026 who builds software people have to trust: row-level security and real-time notifications for an NSF-funded study at Clemson, a GIS wind load map for NYC DOT, and a three-agent LLM pipeline that cuts prompt costs without changing the answer. I care about tested code, clear interfaces, and explaining my work, which I practice weekly teaching 600+ students."
+  "i'm islam, a nyc-based computer science student at hunter college. i'm a software engineering intern at nyc dot, a research intern (REU) at clemson, a data science fellow with cuny tech prep, and a teaching assistant. i'm into authentication flows, research data, and helping 600+ students survive computer theory, architecture, and DSA/OOP. I also did visual merchandising and floor sets at the north face and aritzia, including launch displays for collaborations with comme des garçons, aimé leon dore, cecilie bahnsen, and more."
 
 export type Role = {
   dateRange: string
@@ -105,12 +105,13 @@ export const projects: Project[] = [
     dateRange: 'Aug 2026',
     name: 'Token Watching - Capstone, CUNY Hunter',
     tagline:
-      'A Chrome extension that cuts LLM prompt costs in real time. I own the agents and how they are orchestrated.',
-    tech: ['Python', 'Tiktoken', 'Anthropic API', 'Multi-agent pipeline'],
+      'A Chrome extension and MCP server that shows what a prompt costs and trims its wasted tokens in ChatGPT and Claude. I own the agents.',
+    tech: ['Python', 'Anthropic API', 'Tiktoken', 'spaCy', 'Pydantic', 'MCP', 'Multi-agent pipeline'],
     description: [
-      'Designed the orchestration of a three-agent pipeline (Auditor → Optimizer → Validator) that runs inside ChatGPT and Claude, resolving most prompts through deterministic checks alone so token-waste detection costs next to nothing.',
-      'Built the Auditor (Python, Tiktoken, Anthropic) and Optimizer agents, cutting a representative prompt 74% (31 to 8 tokens) with its intent preserved.',
-      'Built the Validator around a Read-Answer-Cite-Think reasoning structure: a 1–10 LLM-judged quality score with a pass/fail threshold, each verdict grounded in quoted evidence from the original prompt, so meaning-changing rewrites are rejected.',
+      'Designed a multi-agent pipeline (Auditor → Optimizer → Validator, plus an offline Overseer) where most prompts never need an LLM call. On 1,000 test prompts, free checks alone cut 12% of tokens in ~16 ms each.',
+      'Built the Optimizer to return sentence-level edits, not full rewrites, so it pays only for what it changes. Local checks protect code, numbers, URLs and negations.',
+      'Built the Validator to name each requirement a rewrite lost. It catches 96% of meaning-changing rewrites and wrongly rejects 5% of good ones.',
+      'Built the Overseer, a daily job that learns from the Validator’s mistakes and keeps a lesson only if accuracy holds.',
     ],
   },
   {
