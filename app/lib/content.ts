@@ -174,6 +174,15 @@ export type Certificate = {
 
 export const certificates: Certificate[] = [
   {
+    date: 'Dec 2026',
+    name: 'Fundamentals of Generative AI',
+    issuer: 'AWS',
+    link: {
+      href: '/certificates/aws-fundamentals-of-generative-ai.pdf',
+      label: 'View certificate',
+    },
+  },
+  {
     date: 'Fall 2026',
     name: 'AI201: Applications of AI Engineering (Honors)',
     issuer: 'CodePath',
@@ -208,21 +217,6 @@ export const certificates: Certificate[] = [
       href: 'https://www.citiprogram.org/verify/?w246c4753-1418-48bf-b506-c55db2c65e82-78084148',
       label: 'Verify credential',
     },
-  },
-  {
-    date: 'In progress',
-    name: 'Getting Started with DevOps on AWS',
-    issuer: 'AWS',
-  },
-  {
-    date: 'In progress',
-    name: 'AWS Cloud Practitioner Essentials',
-    issuer: 'AWS',
-  },
-  {
-    date: 'In progress',
-    name: 'AWS Cloud Quest: Cloud Practitioner',
-    issuer: 'AWS',
   },
 ]
 

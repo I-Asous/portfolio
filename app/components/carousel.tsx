@@ -64,7 +64,7 @@ const staticGroups: Group[] = [
     extra: { label: 'ABC', href: '/information' },
   },
   {
-    title: ['Certificates', 'Earned & in progress'],
+    title: ['Certificates', 'Earned'],
     slides: certificates.map(
       (cert): Slide => ({
         kind: 'text',
