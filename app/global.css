@@ -25,3 +25,31 @@ input[type='email'] {
 .title {
   text-wrap: balance;
 }
+
+/* Intro quote overlay */
+.intro-seen #intro {
+  display: none;
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.intro-quote {
+  animation: intro-in 1s ease-out 0.2s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-quote {
+    animation-duration: 0.01ms;
+  }
+}

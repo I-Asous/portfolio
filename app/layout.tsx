@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Header } from './components/header'
+import { Intro } from './components/intro'
 import { baseUrl } from './sitemap'
 
 export const metadata: Metadata = {
@@ -39,8 +40,17 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="text-black bg-white">
+    <html lang="en" className="text-black bg-white" suppressHydrationWarning>
+      <head>
+        {/* Hide the intro before first paint if it already played this session */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem('intro-seen'))document.documentElement.classList.add('intro-seen')}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="antialiased font-sans min-h-screen flex flex-col md:h-screen">
+        <Intro />
         <Header />
         <main className="flex-1 min-h-0 flex flex-col">{children}</main>
         <Analytics />
