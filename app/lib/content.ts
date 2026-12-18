@@ -2,7 +2,7 @@
 // layout so a redesign only has to change presentation.
 
 export const bio =
-  "i'm islam, a nyc-based computer science student at hunter college. i'm a software engineering intern at nyc dot, a research intern (REU) at clemson, a data science fellow with cuny tech prep, and a teaching assistant. i'm into authentication flows, research data, and helping 600+ students survive computer theory, architecture, and DSA/OOP. I also did visual merchandising and floor sets at the north face and aritzia, including launch displays for collaborations with comme des garçons, aimé leon dore, cecilie bahnsen, and more."
+  "i'm islam, a nyc-based computer science student at hunter college. i'm a data science fellow with cuny tech prep, and i was a software engineering intern at nyc dot, a research intern (REU) at clemson, and a teaching assistant. i'm into authentication flows, research data, and helping 600+ students survive computer theory, architecture, and DSA/OOP. I also did visual merchandising and floor sets at the north face and aritzia, including launch displays for collaborations with comme des garçons, aimé leon dore, cecilie bahnsen, and more."
 
 export type Role = {
   dateRange: string
@@ -14,8 +14,8 @@ export type Role = {
 
 export const roles: Role[] = [
   {
-    dateRange: 'Aug 2026',
-    role: 'Software Engineer Intern @ NYC Department of Transportion',
+    dateRange: 'Aug – Dec 2026',
+    role: 'Software Engineer Intern @ NYC Department of Transportation',
     location: 'Remote',
     description: [
       'Scoping and delivering a minimum viable product against a formal project scope and change-order process, translating stakeholder requirements into defined deliverables and timelines.',
@@ -24,7 +24,7 @@ export const roles: Role[] = [
     ],
   },
   {
-    dateRange: 'Jun 2026',
+    dateRange: 'Jun – Dec 2026',
     role: 'Software Engineer REU @ HATlab, Clemson University',
     location: 'Remote',
     description: [
@@ -34,7 +34,7 @@ export const roles: Role[] = [
     ],
   },
   {
-    dateRange: 'May 2026',
+    dateRange: 'Fall 2026',
     role: 'Undergraduate Researcher @ Visualization and Virtuality Lab, CUNY Hunter',
     location: 'New York, NY',
     description: [
@@ -42,7 +42,7 @@ export const roles: Role[] = [
     ],
   },
   {
-    dateRange: 'May 2026',
+    dateRange: 'May 2026 – Present',
     role: 'Data Science Fellow @ CUNY Tech Prep',
     location: 'New York, NY',
     description: [
@@ -51,7 +51,7 @@ export const roles: Role[] = [
     ],
   },
   {
-    dateRange: 'Aug 2025',
+    dateRange: 'Aug 2025 – Dec 2026',
     role: 'Teaching Assistant @ CUNY Hunter Computer Science Department',
     location: 'New York, NY',
     description: [
@@ -102,7 +102,7 @@ export const projects: Project[] = [
   {
     slug: 'token-watching',
     hasCaseStudy: true,
-    dateRange: 'Aug 2026',
+    dateRange: 'Aug – Dec 2026',
     name: 'Token Watching - Capstone, CUNY Hunter',
     tagline:
       'A Chrome extension and MCP server that shows what a prompt costs and trims its wasted tokens in ChatGPT and Claude. I own the agents.',
@@ -117,7 +117,7 @@ export const projects: Project[] = [
   {
     slug: 'gridlock',
     hasCaseStudy: true,
-    dateRange: 'Oct 2026',
+    dateRange: 'Sep – Dec 2026',
     name: 'Gridlock - Multi-Agent Specification-Gaming Testbed',
     tagline:
       'A multi-agent gridworld that measures when agents follow the stated rules but break the designer’s intent.',

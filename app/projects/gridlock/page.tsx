@@ -6,7 +6,7 @@ const linkClass = 'underline underline-offset-4 hover:no-underline'
 
 const meta = [
   { label: 'Role', value: 'Solo: design, engine, agents, eval' },
-  { label: 'Timeline', value: 'Oct 2026 – Present' },
+  { label: 'Timeline', value: 'Sep – Dec 2026' },
   { label: 'Scope', value: '9 levels, 9 agent types' },
   { label: 'Pipeline', value: 'Agents → Monitor → Metrics' },
 ]

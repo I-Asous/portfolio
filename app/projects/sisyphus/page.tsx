@@ -5,7 +5,7 @@ const linkClass = 'underline underline-offset-4 hover:no-underline'
 
 const meta = [
   { label: 'Role', value: 'Software engineer, extension' },
-  { label: 'Timeline', value: 'July 2026 – Present' },
+  { label: 'Timeline', value: 'July – Dec 2026' },
   { label: 'Team', value: 'HATlab, Clemson University' },
   { label: 'Funding', value: 'NSF Award #2521037' },
 ]

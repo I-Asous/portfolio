@@ -48,7 +48,7 @@ const staticGroups: Group[] = [
     extra: { label: 'ABC', href: '/information' },
   },
   {
-    title: ['Current roles', 'Research, industry & teaching'],
+    title: ['Roles', 'Research, industry & teaching'],
     slides: roles.map(
       (role): Slide => ({
         kind: 'text',
@@ -89,12 +89,13 @@ function SlideView({ slide }: { slide: Slide }) {
       <div className="title max-w-3xl space-y-[1.1em] text-[clamp(1.7rem,3.3vw,2.7rem)] leading-[1.15] lowercase">
         <p>
           i&apos;m islam, a nyc based computer science student at hunter
-          college and software engineer intern & REU, data science fellow
-          and a teaching assistant for a few courses.
+          college and data science fellow. i'm a former software engineer intern
+          & REU, and a teaching assistant for a few courses.
         </p>
         <p>
-          i&apos;m keen on authentication flows, research data, and helping
-          600+ students survive computer theory, architecture, and DSA/OOP.
+          i&apos;m interested in taking ai from research to real use,
+          especially multi-agent systems and reinforcement learning, and in
+          helping people understand it.
         </p>
       </div>
     )

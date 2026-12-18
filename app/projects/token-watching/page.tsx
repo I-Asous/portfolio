@@ -6,7 +6,7 @@ const linkClass = 'underline underline-offset-4 hover:no-underline'
 
 const meta = [
   { label: 'Role', value: 'Agents & orchestration' },
-  { label: 'Timeline', value: 'Aug 2026 – Present' },
+  { label: 'Timeline', value: 'Aug – Dec 2026' },
   { label: 'Team', value: 'Capstone, CUNY Hunter' },
   { label: 'Pipeline', value: 'Auditor → Optimizer → Validator' },
 ]
