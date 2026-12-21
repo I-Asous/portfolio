@@ -13,7 +13,7 @@ const QUOTES: { text: string; author: string }[] = [
   { text: 'Tell me more, I cant stay this long on the same topic', author: 'Joji' },
   { text: 'You can stay tied', author: 'Aries' },
   { text: 'De todo lo que presenti. Ya no me queda nada', author: 'Lido Pimienta' },
-  { text: 'The lone gunman, muffle the shotty with an old oniom', author: 'Action Bronson' },
+  { text: 'The lone gunman, muffle the shotty with an old onion', author: 'Action Bronson' },
   { text: 'Busy looking obsessed, I dont even look back', author: 'Rema' },
   { text: 'From your head to your toe. Everything you see is what ya know', author: 'BEAM' },
   { text: 'You were someone cruel, moonlight', author: 'Cosima' },
