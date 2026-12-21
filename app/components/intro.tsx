@@ -5,11 +5,41 @@ import { useEffect, useState } from 'react'
 // Add as many as you like: one is picked at random on each visit
 const QUOTES: { text: string; author: string }[] = [
   { text: 'my garden lady says the future is now.', author: 'Smino' },
+  { text: 'Cuéntame, ¿qué ha sido de ti?', author: 'LATIN MAFIA' },
+  { text: 'Grab an oolong tea, then jump in this thing', author: 'Larry June' },
+  { text: 'Close your eyes and tell me where that place is where we go', author: 'Flower.far' },
+  { text: 'Asi cantando vivo feliz. Yo no he nacido para sufrir', author: 'Los Kjarkas' },
+  { text: 'Erica said I never changed. Its the lifestyles of the insane', author: 'Freddie Gibbs' },
+  { text: 'Tell me more, I cant stay this long on the same topic', author: 'Joji' },
+  { text: 'You can stay tied', author: 'Aries' },
+  { text: 'De todo lo que presenti. Ya no me queda nada', author: 'Lido Pimienta' },
+  { text: 'The lone gunman, muffle the shotty with an old oniom', author: 'Action Bronson' },
+  { text: 'Busy looking obsessed, I dont even look back', author: 'Rema' },
+  { text: 'another quote here', author: 'Someone' },
+  { text: 'From your head to your toe. Everything you see is what ya know', author: 'BEAM' },
+  { text: 'You were someone cruel, moonlight', author: 'Cosima' },
+  { text: 'Bend my heart, bend my eye, but I wont break', author: 'Smino' },
+  { text: 'You owe me you and you know whats best for me', author: 'Col3trane' },
+  { text: 'Atleast I got new material, Ive been running out', author: 'Aftertheparty' },
+  { text: 'Cant even find amazement, everythin been watered down', author: 'Sybyr' },
+  { text: 'I cant smell the flowers. Felt empty now for hours', author: 'Greentea Peng' },
+  { text: 'Lately Ive been, lately Ive been thinking bout a go again', author: 'Smino' },
+  { text: 'Didnt even focus on my interests', author: 'Samm Henshaw' },
+  { text: 'Picture paint, Rembrandts', author: 'Dreamville' },
+  { text: 'The sun controls the moon. The moon controls the waves', author: 'Towkio' },
+  { text: 'Best tie your shoe. I make all your dreams and nightmares come true', author: 'EARTHGANG' },
+  { text: 'Could that be the change Id like to see?', author: 'Samm Henshaw' },
   // { text: 'another quote here', author: 'Someone' },
+  // { text: 'another quote here', author: 'Someone' },
+  // { text: 'another quote here', author: 'Someone' },
+  // { text: 'another quote here', author: 'Someone' },
+  // { text: 'another quote here', author: 'Someone' },
+  // { text: 'another quote here', author: 'Someone' },
+
 ]
 
-const HOLD_MS = 2800 // how long the quote stays on screen
-const FADE_MS = 800 // how long the overlay takes to fade out
+const HOLD_MS = 2800
+const FADE_MS = 800
 const STORAGE_KEY = 'intro-seen'
 
 type Phase = 'show' | 'leaving' | 'done'
