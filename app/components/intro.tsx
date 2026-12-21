@@ -15,7 +15,6 @@ const QUOTES: { text: string; author: string }[] = [
   { text: 'De todo lo que presenti. Ya no me queda nada', author: 'Lido Pimienta' },
   { text: 'The lone gunman, muffle the shotty with an old oniom', author: 'Action Bronson' },
   { text: 'Busy looking obsessed, I dont even look back', author: 'Rema' },
-  { text: 'another quote here', author: 'Someone' },
   { text: 'From your head to your toe. Everything you see is what ya know', author: 'BEAM' },
   { text: 'You were someone cruel, moonlight', author: 'Cosima' },
   { text: 'Bend my heart, bend my eye, but I wont break', author: 'Smino' },
@@ -40,22 +39,32 @@ const QUOTES: { text: string; author: string }[] = [
 
 const HOLD_MS = 2800
 const FADE_MS = 800
-const STORAGE_KEY = 'intro-seen'
+const LAST_QUOTE_KEY = 'intro-last-quote'
 
 type Phase = 'show' | 'leaving' | 'done'
+
+// Random quote, never the same one as last visit
+function pickQuote() {
+  let last: string | null = null
+  try {
+    last = localStorage.getItem(LAST_QUOTE_KEY)
+  } catch {}
+  const pool = QUOTES.length > 1 ? QUOTES.filter((q) => q.text !== last) : QUOTES
+  const quote = pool[Math.floor(Math.random() * pool.length)]
+  try {
+    localStorage.setItem(LAST_QUOTE_KEY, quote.text)
+  } catch {}
+  return quote
+}
 
 export function Intro() {
   const [phase, setPhase] = useState<Phase>('show')
   // Picked on the client so the server and browser don't disagree
   const [quote, setQuote] = useState<(typeof QUOTES)[number] | null>(null)
 
-  // Start the countdown (or bail out if it already played this session)
+  // Pick a quote and start the countdown on every load
   useEffect(() => {
-    if (sessionStorage.getItem(STORAGE_KEY)) {
-      setPhase('done')
-      return
-    }
-    setQuote(QUOTES[Math.floor(Math.random() * QUOTES.length)])
+    setQuote(pickQuote())
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const t = setTimeout(() => setPhase('leaving'), reduce ? 1500 : HOLD_MS)
     return () => clearTimeout(t)
@@ -69,13 +78,10 @@ export function Intro() {
     return () => window.removeEventListener('keydown', skip)
   }, [phase])
 
-  // After the fade, unmount and remember it played
+  // After the fade, unmount
   useEffect(() => {
     if (phase !== 'leaving') return
-    const t = setTimeout(() => {
-      sessionStorage.setItem(STORAGE_KEY, '1')
-      setPhase('done')
-    }, FADE_MS)
+    const t = setTimeout(() => setPhase('done'), FADE_MS)
     return () => clearTimeout(t)
   }, [phase])
 
