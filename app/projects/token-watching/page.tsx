@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { ReactNode } from 'react'
 
 export const metadata = { title: 'Token Watching' }
@@ -7,105 +8,143 @@ const linkClass = 'underline underline-offset-4 hover:no-underline'
 const meta = [
   { label: 'Role', value: 'Agents & orchestration' },
   { label: 'Timeline', value: 'Aug – Dec 2026' },
-  { label: 'Team', value: 'Capstone, CUNY Hunter' },
-  { label: 'Pipeline', value: 'Auditor → Optimizer → Validator' },
+  { label: 'Team', value: 'Capstone, CUNY Hunter, 4 people' },
+  { label: 'Delivered', value: 'Chrome extension, API, MCP server' },
 ]
 
 const tech = [
   'Python',
   'Anthropic API',
-  'Claude Sonnet & Haiku',
-  'tiktoken',
-  'Pydantic',
+  'Claude Haiku 5.5',
+  'Multi-agent pipeline',
+  'spaCy',
+  'Presidio',
+  'MCP',
+  'OpenTelemetry',
   'pytest',
   'GitHub Actions',
 ]
 
+const impact = [
+  { value: '12%', label: 'of prompt tokens cut with no AI cost at all' },
+  { value: '96%', label: 'of meaning-changing rewrites caught before a user sees them' },
+  { value: '99%', label: 'of AI rewrites kept their meaning, per an independent judge' },
+  { value: '$0.034', label: 'in model calls to process 1,000 prompts' },
+]
+
 const sections = [
   { id: 'overview', label: 'Overview' },
-  { id: 'problem', label: 'The problem' },
-  { id: 'built', label: 'What I built' },
-  { id: 'decisions', label: 'Design decisions' },
-  { id: 'difficulties', label: 'Difficulties & fixes' },
-  { id: 'testing', label: 'Testing' },
+  { id: 'problem', label: 'The business problem' },
+  { id: 'built', label: 'How it works' },
+  { id: 'trust', label: 'Responsible AI' },
+  { id: 'results', label: 'Results & evaluation' },
+  { id: 'difficulties', label: 'Challenges & solutions' },
+  { id: 'delivery', label: 'Testing & quality' },
 ]
 
 const built = [
   {
     title: 'Auditor',
-    body: 'Counts a prompt’s tokens the way the target model bills them, estimates its cost, and flags waste: filler words, an unusually high token-to-word ratio, runs of blank lines. Only a long prompt that passes every rule check gets a second look from Claude Haiku, which reports issues through a tool call so they arrive as a list.',
+    role: 'Finds the waste',
+    body: 'Counts a prompt’s tokens exactly the way ChatGPT or Claude bills them, and flags waste with fast rule-based checks: filler and politeness, wordy phrases, requirements asked twice, hard-to-read sentences. No AI call, so the audit itself costs nothing.',
+  },
+  {
+    title: 'Free cleanup',
+    role: 'Fixes it instantly, at no cost',
+    body: 'The default fix, applied in about 16 ms. It trims greetings, wrappers, sign-offs and repeats, so “Please, could you kindly write a story? Thanks!” becomes “Write a story.” It cuts conservatively, so a real question like “Can you freeze cooked rice?” is left alone.',
   },
   {
     title: 'Optimizer',
-    body: 'Rewrites the prompt using the Auditor’s issues, through a structured-output schema (Pydantic) so the rewrite lands in its own field and no “Here’s your optimized prompt:” preamble can leak into what the user sees. On a representative prompt it went from 31 tokens to 8, a 74% cut, with the request intact.',
+    role: 'AI that rewrites for clarity',
+    body: 'An AI agent, run only when the user asks for a clearer prompt. Instead of rewriting the whole prompt, it proposes targeted edits to specific sentences, which cut its output tokens by 43% and guarantees everything it didn’t touch stays exactly as written. It can also ask the user a clarifying question instead of guessing.',
   },
   {
     title: 'Validator',
-    body: 'Checks the rewrite against the original and returns a 1–10 score, a pass/fail verdict and a one-sentence reason. Before scoring, the model writes out READ, ANSWER, CITE and THINK steps: list the original’s requirements, check each one, quote anything lost, decide whether it matters. That trace is kept, so a verdict can be inspected rather than trusted.',
+    role: 'AI that checks the rewrite',
+    body: 'A second AI agent that reviews every rewrite before the user sees it. It lists what the rewrite lost and rates each item as minor or meaningful. One meaningful loss and the rewrite is rejected, by a rule in code rather than the model’s own judgment.',
+  },
+  {
+    title: 'Overseer',
+    role: 'Makes the checker better daily',
+    body: 'A self-improving loop that runs daily on GitHub Actions. It studies the Validator’s mistakes on labeled examples, writes a lesson for the most common one, and keeps it only if accuracy improves on data it hasn’t seen. Capped at $0.10 a day, and it ships its own update only when every safeguard passes.',
   },
   {
     title: 'Orchestrator',
-    body: 'Runs the three agents in order and decides when to stop. A clean prompt never reaches the Optimizer. A rewrite that saves nothing is dropped before validation. A rejected rewrite goes back to the Optimizer with the Validator’s reason, up to three attempts, and if none pass the user gets their original prompt back.',
-  },
-  {
-    title: 'Shared token counting',
-    body: 'One module counts tokens for every agent: locally with tiktoken’s o200k_base encoding for ChatGPT, or through Anthropic’s count_tokens endpoint for Claude, with the message framing measured once and subtracted. Counts are cached, so the Auditor and Optimizer share one API call per prompt.',
+    role: 'Runs only what each prompt needs',
+    body: 'Decides how much of the pipeline each prompt actually needs. Very short, already-clean, non-English and prompt-injection inputs never reach the AI agents. Every run has a hard cap on model calls, and any failure falls back to the free result, so users always get an answer.',
   },
 ]
 
-const decisions = [
+const trust = [
   {
-    title: 'Don’t waste tokens to save tokens',
-    body: 'Every stage takes the cheapest route first. Deterministic checks run before any model call, identical prompts pass validation without one, and most prompts finish the pipeline on rule checks alone.',
+    title: 'A rejected rewrite is never shown',
+    body: 'A rewrite that fails review is never shown, even if it is shorter. A cheaper prompt that gets a different answer is worse than no change.',
   },
   {
-    title: 'Meaning over length',
-    body: 'A rewrite the Validator rejects is never shown, even if it is shorter. Getting the same answer for more tokens beats a different answer for fewer.',
+    title: 'Free checks run before any AI',
+    body: 'Free local checks protect code, numbers, links, quoted text and rules like “never” or “must” before any model is asked. Most bad rewrites are stopped here at no cost.',
   },
   {
-    title: 'Retries carry their history',
-    body: 'Each failed attempt goes back to the Optimizer as the rejected rewrite plus the reason, and every earlier rejection is included, so the next try sees exactly what it wrote and what that broke.',
+    title: 'It asks instead of guessing',
+    body: 'If a prompt is vague, the system asks the user instead of inventing details. A rewrite that adds a number the user never gave is refused automatically.',
   },
   {
-    title: 'Prompts are data',
-    body: 'The prompt under review is wrapped in tags with an instruction to treat it only as text, so a prompt that says “ignore previous instructions” or “say none found” can’t steer its own audit or rewrite.',
+    title: 'Private data never reaches the AI',
+    body: 'API keys, passwords, emails, phone and card numbers are swapped for placeholders before any AI call and restored afterward. The model never sees them.',
   },
   {
-    title: 'Failures fall back',
-    body: 'If the Auditor’s Claude review hits a rate limit or network error, it logs a warning and returns the rule-based result. A refused or cut-off rewrite keeps the original prompt.',
+    title: 'Protected against prompt injection',
+    body: 'The prompt being reviewed is treated as data, never as instructions, so “ignore previous instructions” can’t hijack the pipeline.',
   },
+  {
+    title: 'Every decision can be traced',
+    body: 'Runs can be traced with OpenTelemetry, showing each agent, tool call, token count and cost, so a decision can be inspected rather than trusted.',
+  },
+]
+
+const calibration = [
+  { check: 'Rule-based checks alone', caught: '79%', rejected: '17%', cost: 'free' },
+  { check: 'AI Validator alone (Haiku 5.5)', caught: '88%', rejected: '3%', cost: '$0.04' },
+  { check: 'Our pipeline (checks, then Validator)', caught: '96%', rejected: '5%', cost: '$0.02' },
+  { check: 'Premium judge (Opus 5.5, testing only)', caught: '99%', rejected: '1%', cost: '$2.08' },
 ]
 
 const difficulties = [
   {
-    title: 'Almost every prompt was flagged',
+    title: 'AI rewrites made messages cost more',
     problem:
-      'The token-to-word check fired above 1 token per word, but normal English averages about 1.3, so even “What is the capital of France?” was flagged and severity was almost never Low.',
-    fix: 'Raised the threshold to 1.6, just above the average, and turned the clean-prompt test from an expected failure into a passing test.',
+      'I measured the full cost of a message, not just the prompt. AI-rewritten prompts made the model’s answers about 84 tokens longer, so each message cost more overall, and the prompt was only 1–3% of the total bill.',
+    fix: 'Repositioned the product around the evidence: the free cleanup is the default cost feature, and the AI rewrite is a clarity tool, worth it mainly for prompts reused at scale like templates and system prompts.',
   },
   {
-    title: 'Every prompt cost $0.000',
+    title: 'Full rewrites were costly and risky',
     problem:
-      'The cost estimate rounded to three decimals, and a single prompt costs a fraction of a cent, so anything under about 170 tokens showed as free.',
-    fix: 'The function returns the raw value and rounding moved to display. The comparison table shows cost per 1,000 runs, which is also closer to how real apps pay.',
+      'Asking the model to rewrite a whole prompt meant paying for every sentence it kept, and any sentence could drift.',
+    fix: 'Switched to sentence-level edits applied by our own code. Output tokens fell 43% and pipeline cost 18%, with fewer broken rewrites.',
   },
   {
-    title: '“Return it unchanged” wasn’t reliable',
+    title: 'The pass/fail rule contradicted itself',
     problem:
-      'Asking the model to copy an already-concise prompt back exactly failed on one-word differences, which then counted as a rewrite.',
-    fix: 'Added an explicit unchanged flag to the schema, generated before the rewrite. When it is set, the original is kept no matter what else the model wrote.',
+      'The Validator’s instructions, output format and code each defined “pass” differently, so a rewrite with real losses could still pass.',
+    fix: 'Made one rule, enforced in code: any meaningful loss fails. The displayed score is derived from it, so they can never disagree.',
   },
   {
-    title: 'Retries repeated the same mistake',
+    title: 'The AI kept repeating rejected edits',
     problem:
-      'The Validator’s reason reached the Optimizer as one more line in the issue list, without the rewrite it referred to.',
-    fix: 'Rejections are passed as (rewrite, reason) pairs in their own list, kept apart from the Auditor’s issues.',
+      'In one evaluation, 10 of 125 AI runs used every allowed attempt on the same rejected mistake, and none produced a usable rewrite.',
+    fix: 'Runs now stop after two rejections for the same reason, and the agent is told the savings target up front instead of learning it by failing.',
   },
   {
-    title: 'Every rewrite would fail validation',
+    title: 'Removing “maybe” changed the request',
     problem:
-      'After the Validator switched to step-by-step reasoning, its 300-token reply limit cut it off before the SCORE line, so every rewrite parsed as score 1 and the pipeline would burn three attempts for nothing.',
-    fix: 'Raised the limit to 1,024 tokens. An unparseable reply still counts as a fail, never a pass.',
+      '“Maybe add tests” looks like filler, but cutting “maybe” turns an option into a requirement.',
+    fix: 'Optional phrases are protected, and any rewrite that makes one required is rejected before the AI review.',
+  },
+  {
+    title: 'The privacy filter hid ordinary words',
+    problem:
+      'Off-the-shelf name detection flagged words like “Convert” and “Django” as people, which would have changed what users asked.',
+    fix: 'Measured it on 1,000 prompts, turned name masking into an opt-in, and kept masking on by default for secrets and contact details, where every match was real.',
   },
 ]
 
@@ -126,25 +165,27 @@ function SectionHeading({
   )
 }
 
-const bodyClass = 'mb-4'
+const bodyClass = 'mb-4 max-w-3xl'
 
 export default function Page() {
   return (
     <div className="md:overflow-y-auto">
       <header className="px-5 pt-10 pb-12 text-center md:pt-16">
         <p className="mb-4 text-sm uppercase">Case study</p>
-        <h1 className="title mx-auto max-w-3xl text-[clamp(1.7rem,3.3vw,2.7rem)] leading-[1.15] lowercase">
-          token watching: three agents that cut prompt costs without changing
-          the answer.
+        <h1 className="title mx-auto max-w-4xl text-[clamp(1.7rem,3.3vw,2.7rem)] leading-[1.15] lowercase">
+          token watching: a multi-agent ai system that cuts what teams spend on
+          prompts, without changing what they ask.
         </h1>
       </header>
-      <article className="mx-auto max-w-2xl px-5 pb-20 text-lg leading-snug">
-        <p className="mb-8">
-          The agent pipeline behind a Chrome extension that trims wasted tokens
-          from prompts inside ChatGPT and Claude.
+      <article className="mx-auto max-w-5xl px-5 pb-20 text-lg leading-snug">
+        <p className="mb-8 max-w-3xl">
+          A Chrome extension and developer tool that shows what every prompt
+          costs in ChatGPT and Claude, and trims the waste safely. I led the AI
+          side: the agents, how they work together, and how we proved they can
+          be trusted.
         </p>
 
-        <dl className="mb-6 grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-4">
+        <dl className="mb-8 grid grid-cols-2 gap-x-6 gap-y-4 text-sm md:grid-cols-4">
           {meta.map((item) => (
             <div key={item.label}>
               <dt className="uppercase">{item.label}</dt>
@@ -152,6 +193,32 @@ export default function Page() {
             </div>
           ))}
         </dl>
+
+        <div className="mb-8 grid grid-cols-2 gap-6 border-y border-neutral-200 py-6 md:grid-cols-4">
+          {impact.map((item) => (
+            <div key={item.value}>
+              <p className="text-3xl tabular-nums">{item.value}</p>
+              <p className="mt-1 text-sm text-neutral-600">{item.label}</p>
+            </div>
+          ))}
+        </div>
+
+        <figure className="mb-8">
+          <Image
+            src="/projects/token-watching/pipeline-flow.gif"
+            alt="Animation of one prompt moving through the pipeline: prompt types, auditor, local rewrite and gate run free, then the optimizer and validator run on Claude before the result returns to the user."
+            width={1200}
+            height={675}
+            unoptimized
+            className="block h-auto w-full border border-neutral-200"
+          />
+          <figcaption className="mt-2 text-sm text-neutral-600">
+            One prompt moving through the pipeline. Every step before the
+            optimizer is free; Claude is called only for the AI pass. Auditor
+            and cleanup results are real output; the optimizer drafts and
+            validator verdicts are illustrative.
+          </figcaption>
+        </figure>
 
         <div className="mb-6 flex flex-wrap gap-x-3 gap-y-1 text-sm uppercase text-neutral-600">
           {tech.map((item) => (
@@ -174,68 +241,136 @@ export default function Page() {
           Overview
         </SectionHeading>
         <p className={bodyClass}>
-          Token Watching is a capstone project at CUNY Hunter: a Chrome
-          extension that audits a prompt as you write it in ChatGPT or Claude
-          and offers a shorter version with one click.
+          Token Watching sits inside the AI tools people already use. A small
+          counter above the chat box shows how many tokens a draft will cost and
+          cleans it with one click. A side panel shows what was flagged, the
+          cleaned version, and a running total of tokens and money saved. The
+          same capabilities are available to developers in Claude Code,
+          Cursor and VS Code through an MCP server.
         </p>
         <p className={bodyClass}>
-          My part is the agent layer. I built the three agents that audit,
-          rewrite and check each prompt, the orchestrator that chains them, and
-          the shared token counting they rely on.
+          On a four-person team, I owned the AI layer end to end: designing the
+          multi-agent pipeline, building each agent, and building the
+          evaluation that measured them. I worked with teammates who led the
+          backend and database, deployment and authentication, and the
+          extension’s interface, and kept a progress log of every decision and
+          its measured effect.
         </p>
 
         <SectionHeading id="problem" index="02">
-          The problem
+          The business problem
         </SectionHeading>
         <p className={bodyClass}>
-          Prompts are full of tokens that don’t change the answer: greetings,
-          hedging, repeated instructions. Every one of them is billed, on every
-          call.
+          As companies roll out generative AI, every prompt is billed by the
+          token, and prompts are full of tokens that don’t change the answer:
+          greetings, hedging, instructions repeated twice. At scale that is real
+          budget, and most teams have no visibility into it.
         </p>
         <p className={bodyClass}>
-          Cutting them is easy. Cutting them safely is not. A rewrite that drops
-          a word limit, a negation or a line of code is cheaper and wrong, and
-          one bad rewrite costs more trust than any number of tokens saved. The
-          tool also can’t spend more tokens finding waste than it saves.
+          Cutting words is easy. Cutting them safely is not. A rewrite that
+          drops a word limit, a “don’t” or a line of code is cheaper and wrong,
+          and one bad rewrite costs more trust than any savings. The tool also
+          can’t spend more on AI finding waste than it saves.
         </p>
 
         <SectionHeading id="built" index="03">
-          What I built
+          How it works: what I built
         </SectionHeading>
-        <ul className="space-y-6">
+        <p className={bodyClass}>
+          Four agents and an orchestrator, designed so the cheapest step
+          always runs first and AI is used only where it adds value.
+        </p>
+        <ul className="grid gap-x-10 gap-y-8 md:grid-cols-2">
           {built.map((item) => (
             <li key={item.title}>
-              <p className="text-sm uppercase">{item.title}</p>
+              <p className="text-sm uppercase">
+                {item.title}
+                <span className="text-neutral-600"> · {item.role}</span>
+              </p>
               <p className="mt-1">{item.body}</p>
             </li>
           ))}
         </ul>
 
-        <SectionHeading id="decisions" index="04">
-          Design decisions
+        <SectionHeading id="trust" index="04">
+          Responsible AI: how it stays trustworthy
         </SectionHeading>
-        <div className="space-y-5">
-          {decisions.map((item) => (
-            <div
-              key={item.title}
-              className="flex flex-col gap-1 sm:flex-row sm:gap-6"
-            >
-              <p className="text-sm uppercase sm:w-40 sm:shrink-0 sm:pt-1">
-                {item.title}
-              </p>
-              <p>{item.body}</p>
+        <p className={bodyClass}>
+          Users can only rely on a tool that edits their words if it never
+          quietly changes what they meant. These principles shaped every
+          agent.
+        </p>
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
+          {trust.map((item) => (
+            <div key={item.title}>
+              <p className="text-sm uppercase">{item.title}</p>
+              <p className="mt-1">{item.body}</p>
             </div>
           ))}
         </div>
 
-        <SectionHeading id="difficulties" index="05">
-          Difficulties &amp; fixes
+        <SectionHeading id="results" index="05">
+          Results &amp; evaluation
+        </SectionHeading>
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+          <div>
+            <p className="mb-4">
+              I built a benchmark of 1,000 labeled prompts covering everyday
+              requests, code, strict constraints, pasted documents, vague asks
+              and prompt-injection attempts, and measured every change against
+              it.
+            </p>
+            <p className="mb-4">
+              The free cleanup alone cuts 12% of all prompt tokens with no AI
+              cost. With the AI pass, savings rise to 15%, an independent judge
+              confirmed 99% of rewrites kept their meaning, and processing all
+              1,000 prompts cost $0.034 in model calls.
+            </p>
+          </div>
+          <div>
+            <p className="mb-4">
+              To prove the safeguards work, I created 298 deliberately good and
+              bad rewrites and measured how often each check catches a bad one
+              and wrongly blocks a good one.
+            </p>
+            <p className="mb-4">
+              Neither the rule-based checks nor the AI reviewer is enough alone.
+              Combined, they catch 96% of bad rewrites, close to a premium model
+              that costs 100 times more.
+            </p>
+          </div>
+        </div>
+        <div className="mb-6 overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="uppercase">
+              <tr>
+                <th className="pr-4 pb-2 font-normal">Check</th>
+                <th className="pr-4 pb-2 font-normal">Catches bad</th>
+                <th className="pr-4 pb-2 font-normal">Blocks good</th>
+                <th className="pb-2 font-normal">Cost</th>
+              </tr>
+            </thead>
+            <tbody className="tabular-nums text-neutral-600">
+              {calibration.map((row) => (
+                <tr key={row.check} className="border-t border-neutral-200">
+                  <td className="py-2 pr-4">{row.check}</td>
+                  <td className="py-2 pr-4">{row.caught}</td>
+                  <td className="py-2 pr-4">{row.rejected}</td>
+                  <td className="py-2">{row.cost}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <SectionHeading id="difficulties" index="06">
+          Challenges &amp; how I solved them
         </SectionHeading>
         <p className={bodyClass}>
-          Most of the hard problems were about trusting a model’s output. These
-          took the most care.
+          The hardest problems were about trusting an AI’s output, and one was
+          about whether the product saved money at all.
         </p>
-        <div className="space-y-8">
+        <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
           {difficulties.map((item, index) => (
             <div key={item.title}>
               <div className="mb-2 flex items-center gap-3">
@@ -253,27 +388,29 @@ export default function Page() {
           ))}
         </div>
 
-        <SectionHeading id="testing" index="06">
-          Testing
+        <SectionHeading id="delivery" index="07">
+          Testing &amp; quality
         </SectionHeading>
-        <p className={bodyClass}>
-          The agents call a paid API, so the main test suite never does. Each
-          agent and the orchestrator have offline pytest suites that swap in a
-          fake client, checking what gets sent, how replies are handled, the
-          order of calls between agents and when the retry loop stops. They run
-          in CI on every pull request across Python 3.12 to 3.14, alongside a
-          pylint quality gate.
-        </p>
-        <p className={bodyClass}>
-          To test the Validator’s judgment, not just its code, a separate live
-          suite calls the real API with two known cases: a rewrite that only
-          removes filler must pass, and one that drops a word limit and a JSON
-          format must fail. It runs on its own workflow whenever the Validator
-          changes.
-        </p>
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+          <p>
+            The agents call a paid API, so the main test suite never does.
+            Every agent and the orchestrator have offline tests with a simulated
+            model, run in CI on every pull request across Python 3.12 to 3.14
+            with a code-quality gate. A separate live suite checks the
+            Validator’s actual judgment against the real API whenever it
+            changes.
+          </p>
+          <p>
+            Major changes to the AI were measured against the 1,000-prompt
+            benchmark before they shipped, with results kept in the repo, so
+            decisions were made on data rather than instinct. Cost is tracked
+            per model call, and the daily Overseer improves the system on its
+            own within a fixed budget.
+          </p>
+        </div>
 
         <a
-          href="https://github.com/I-Asous/TokenWatching"
+          href="https://github.com/Token-Watching/TokenWatching"
           target="_blank"
           rel="noopener noreferrer"
           className={`mt-12 inline-block text-sm uppercase ${linkClass}`}
