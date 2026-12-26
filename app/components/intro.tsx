@@ -47,12 +47,29 @@ const QUOTES: { text: string; author: string }[] = [
   { text: 'One more good time', author: 'Smino' },
   { text: 'Hey there, you looking for a brighter season', author: 'XXXTENTACION' },
   { text: 'Let me water my plants', author: 'Larry June' },
+  { text: 'Youll be amazed, like the first time you seen snow', author: 'Action Bronson' },
+  { text: 'There was lots to be grateful for, Im sure you would say', author: 'Col3trane' },
+  { text: 'Running for the cheese, definition of the rat race', author: 'Smino' },
+  { text: 'To the storm my soul digest', author: 'Wale the Sage' },
+  { text: 'Always back and forth, I never asked for more', author: 'Aftertheparty' },
+  { text: 'Goodbye, no use leading with our chins. This is where our story ends.', author: 'Russ' },
+  { text: 'But before you walk away, I sincerely want to say', author: 'Russ' },
+  { text: 'Highlights in the limelight', author: 'Joji' },
+  { text: 'Can move my mood along', author: 'Tom Misch' },
+  { text: 'The waves bring clarity', author: 'Tom Misch' },
+  { text: 'Reality is really hard to see', author: 'MELODOWNZ' },
+  // { text: 'another quote here', author: 'Someone' },
+  // { text: 'another quote here', author: 'Someone' },
+  // { text: 'another quote here', author: 'Someone' },
+  // { text: 'another quote here', author: 'Someone' },
+  // { text: 'another quote here', author: 'Someone' },
+  // { text: 'another quote here', author: 'Someone' },
   // { text: 'another quote here', author: 'Someone' },
   // { text: 'another quote here', author: 'Someone' },
 
 ]
 
-const HOLD_MS = 2800
+const HOLD_MS = 2300
 const FADE_MS = 800
 const LAST_QUOTE_KEY = 'intro-last-quote'
 
