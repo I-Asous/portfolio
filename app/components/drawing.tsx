@@ -11,9 +11,6 @@ import {
   type Strokes,
 } from 'app/lib/drawing'
 
-// Presentation-agnostic drawing pieces. Each layout wraps these in its own
-// chrome; all state lives in useDrawingBoard.
-
 const MIN_POINT_DISTANCE = 2
 
 function StrokePaths({ strokes }: { strokes: Strokes }) {
@@ -156,7 +153,6 @@ export function useDrawingBoard() {
   const undo = useCallback(() => setStrokes((prev) => prev.slice(0, -1)), [])
   const clear = useCallback(() => setStrokes([]), [])
 
-  // Resolves to true once the drawing is saved.
   const submit = useCallback(async () => {
     if (strokes.length === 0) {
       setError('Draw something first.')

@@ -24,7 +24,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 })
   }
 
-  // Honeypot, same as check-ins: pretend success without writing anything.
   if (typeof body.website === 'string' && body.website.trim() !== '') {
     return NextResponse.json({ ok: true })
   }

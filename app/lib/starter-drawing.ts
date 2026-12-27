@@ -1,4 +1,3 @@
-// Shown until the first visitor drawing exists: me, at a laptop.
 export const STARTER_DRAWING = {
   author: 'IA',
   strokes: [

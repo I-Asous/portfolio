@@ -1,6 +1,3 @@
-// Single source of truth for the site's written content, shared by every
-// layout so a redesign only has to change presentation.
-
 export const bio =
   "i'm islam, a nyc-based computer science student at hunter college. i'm a data science fellow with cuny tech prep, and i was a software engineering intern at nyc dot, a research intern (REU) at clemson, and a teaching assistant. i'm into authentication flows, research data, and helping 600+ students survive computer theory, architecture, and DSA/OOP. I also did visual merchandising and floor sets at the north face and aritzia, including launch displays for collaborations with comme des garçons, aimé leon dore, cecilie bahnsen, and more."
 
@@ -63,7 +60,6 @@ export const roles: Role[] = [
 
 export type Project = {
   slug: string
-  // Only projects with a page under app/projects/<slug> get linked to it.
   hasCaseStudy?: boolean
   dateRange: string
   name: string
@@ -71,12 +67,15 @@ export type Project = {
   tech: string[]
   description?: string[]
   link?: { href: string; label: string }
+  site?: string
   media?: { src: string; alt: string; width: number; height: number }
+  stat?: { value: string; label: string }
 }
 
 export const projects: Project[] = [
   {
     slug: 'sisyphus',
+    stat: { value: '$650K', label: 'NSF award behind the study this dashboard serves' },
     hasCaseStudy: true,
     dateRange: '',
     name: 'Project Sisyphus - HATLab, Clemson University',
@@ -102,6 +101,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'token-watching',
+    stat: { value: '96%', label: 'of meaning-changing rewrites caught by the validator' },
     hasCaseStudy: true,
     dateRange: 'Aug – Dec 2026',
     name: 'Token Watching - Capstone, CUNY Hunter',
@@ -123,6 +123,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gridlock',
+    stat: { value: '97%', label: 'of gaming episodes caught live, with zero false alarms' },
     hasCaseStudy: true,
     dateRange: 'Sep – Dec 2026',
     name: 'Gridlock - Multi-Agent Specification-Gaming Testbed',
@@ -143,6 +144,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'chess-coach',
+    stat: { value: '7', label: 'practice bots, from ~400 to ~3200 Elo' },
     hasCaseStudy: true,
     dateRange: 'Nov 2026',
     name: 'Chess Coach - CUNY Tech Prep, Cohort 12',
@@ -167,6 +169,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'where-assets-can-stand',
+    stat: { value: '5', label: 'boroughs mapped for wind exposure' },
     dateRange: 'Oct 2026',
     name: 'Where Assets Can Stand - NYC Department of Transportation',
     tagline:
@@ -177,9 +180,16 @@ export const projects: Project[] = [
       'Building distance-from-shoreline zones (600 / 1,500 / 2,600 / 5,000 ft) and classifying every building footprint with the code’s 20× height rule.',
       'Overlaying existing and proposed street assets against their rated wind load capacity to flag high-exposure placements, delivered as GIS layers DOT staff can combine with other datasets.',
     ],
+    site: 'https://where-assets-can-stand.onrender.com/',
     link: {
       href: 'https://github.com/I-Asous/Where-Assets-can-Stand',
       label: 'View on GitHub',
+    },
+    media: {
+      src: '/projects/where-assets-can-stand/check.jpg',
+      alt: 'The Where Assets Can Stand map: Exposure D zones and inland D/C line traced along the NYC shoreline, with bus stops flagged in, at the edge of, or near Exposure D.',
+      width: 2000,
+      height: 1250,
     },
   },
 ]
@@ -240,19 +250,16 @@ export const certificates: Certificate[] = [
 ]
 
 
-// Splits "Name - Context" into its two halves for layouts that set them apart.
 export function splitName(name: string): [string, string] {
   const [title, ...rest] = name.split(' - ')
   return [title.replace(/^Project /, ''), rest.join(' - ')]
 }
 
-// Splits "Role @ Organization".
 export function splitRole(role: string): [string, string] {
   const [title, ...rest] = role.split(' @ ')
   return [title, rest.join(' @ ')]
 }
 
-// Headline figures, each one taken from a project or role above.
 export const highlights: { value: string; label: string; href?: string }[] = [
   {
     value: '97%',
@@ -283,7 +290,6 @@ export const highlights: { value: string; label: string; href?: string }[] = [
   },
 ]
 
-// What I work with, and where to see it.
 export const capabilities: {
   area: string
   tools: string[]
@@ -318,6 +324,17 @@ export const capabilities: {
   {
     area: 'Delivery',
     tools: ['MVP scoping', 'Change-order process', 'Status reports to leadership', 'Stakeholder requirements', 'Teaching & enablement'],
-    proof: [{ label: 'NYC DOT', href: '/#vita' }, { label: 'Hunter TA', href: '/#vita' }],
+    proof: [{ label: 'NYC DOT', href: '/#experience' }, { label: 'Hunter TA', href: '/#experience' }],
   },
 ]
+
+export const links = {
+  resume: '/resume.pdf',
+  github: 'https://github.com/I-Asous',
+  linkedin: 'https://www.linkedin.com/in/islam-asous',
+}
+
+export const blurb =
+  "i'm islam, a nyc based computer science student at hunter college and data science fellow. i'm a former software engineer intern & REU, and a teaching assistant for a few courses.\n\ni'm interested in taking ai from research to real use, especially multi-agent systems and reinforcement learning, and in helping people understand it."
+
+export const degree = 'B.A. Computer Science, minor in Mathematics · Hunter College (CUNY) · Dec 2026'

@@ -1,24 +1,14 @@
 import { Guestbook } from 'app/components/guestbook'
-import {
-  Certificates,
-  Contact,
-  Hero,
-  Highlights,
-  Stack,
-  Ticker,
-  Vita,
-  Work,
-} from 'app/components/sections'
+import { About, Certificates, Contact, Experience, Stack, Work } from 'app/components/sections'
 
 export default function Page() {
   return (
     <>
-      <Hero />
-      <Ticker />
-      <Highlights />
+      <h1 className="sr-only">Islam Asous, software engineer</h1>
+      <About />
       <Work />
+      <Experience />
       <Stack />
-      <Vita />
       <Certificates />
       <Guestbook />
       <Contact />

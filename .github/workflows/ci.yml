@@ -14,8 +14,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Fail if any new commit credits Claude/Anthropic as an author or
-      # co-author, so they can never appear as a repo contributor.
       - name: Reject Claude/Anthropic commit credits
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

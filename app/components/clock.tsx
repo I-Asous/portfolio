@@ -2,25 +2,19 @@
 
 import { useEffect, useState } from 'react'
 
-const format = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/New_York',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-  hour12: false,
-})
-
-// Local time in New York, rendered on the client only so the server and the
-// browser never disagree.
-export function Clock() {
+export function Clock({ className = '' }: { className?: string }) {
   const [now, setNow] = useState<string | null>(null)
 
   useEffect(() => {
-    const tick = () => setNow(format.format(new Date()))
+    const tick = () => setNow(new Date().toString().toUpperCase())
     tick()
     const id = setInterval(tick, 1000)
     return () => clearInterval(id)
   }, [])
 
-  return <span className="tabular-nums">{now ?? '--:--:--'}</span>
+  return (
+    <span className={`tabular-nums ${className}`} suppressHydrationWarning>
+      {now ?? '\u00a0'}
+    </span>
+  )
 }

@@ -10,9 +10,6 @@ import {
 
 export const metadata = { title: 'Chess Coach' }
 
-// Brutalist take on the case-study template: exposed grid, heavy rules, hard
-// offset shadows, monospace labels and one accent color borrowed from the
-// app's own red ink.
 const RED = 'var(--color-signal)'
 
 
@@ -180,8 +177,7 @@ function Figure({
   return (
     <figure className="my-10">
       <div
-        className="border-2 border-black bg-white"
-        style={{ boxShadow: `10px 10px 0 0 ${RED}` }}
+        className="border border-black bg-white"
       >
         <Image
           src={src}
@@ -192,7 +188,7 @@ function Figure({
           className="block h-auto w-full"
         />
       </div>
-      <figcaption className="mt-5 flex border-2 border-black">
+      <figcaption className="mt-5 flex border border-black">
         <span className="shrink-0 bg-black px-3 py-2 font-mono text-xs uppercase text-white">
           Fig. {index}
         </span>
@@ -267,7 +263,7 @@ export default function Page() {
           <SectionHeading id="built" index="03">
             What I built
           </SectionHeading>
-          <div className="grid gap-[2px] border-2 border-black bg-black sm:grid-cols-2">
+          <div className="grid gap-px border border-black bg-black sm:grid-cols-2">
             {built.map((item, i) => (
               <div
                 key={item.title}
@@ -281,7 +277,7 @@ export default function Page() {
                   <span className="font-mono text-xs" style={{ color: RED }}>
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="text-base font-black uppercase tracking-tight">
+                  <span className="text-base font-semibold uppercase tracking-tight">
                     {item.title}
                   </span>
                 </p>
@@ -322,8 +318,8 @@ export default function Page() {
               gave away.
             </p>
           </div>
-          <div className="mt-6 border-2 border-black">
-            <div className="grid grid-cols-[7.5rem_1fr] border-b-2 border-black bg-black font-mono text-xs uppercase text-white sm:grid-cols-[10rem_15rem_1fr]">
+          <div className="mt-6 border border-black">
+            <div className="grid grid-cols-[7.5rem_1fr] border-b border-black bg-black font-mono text-xs uppercase text-white sm:grid-cols-[10rem_15rem_1fr]">
               <span className="px-3 py-2">Grade</span>
               <span className="px-3 py-2">Win chance lost</span>
               <span className="hidden px-3 py-2 sm:block">Scale</span>
@@ -332,10 +328,10 @@ export default function Page() {
               <div
                 key={row.grade}
                 className={`grid grid-cols-[7.5rem_1fr] items-center sm:grid-cols-[10rem_15rem_1fr] ${
-                  i < grades.length - 1 ? 'border-b-2 border-black' : ''
+                  i < grades.length - 1 ? 'border-b border-black' : ''
                 }`}
               >
-                <span className="px-3 py-2 text-sm font-black uppercase">
+                <span className="px-3 py-2 text-sm font-semibold uppercase">
                   {row.grade}
                 </span>
                 <span className="px-3 py-2 font-mono text-sm tabular-nums">
@@ -343,7 +339,7 @@ export default function Page() {
                 </span>
                 <span className="col-span-2 px-3 pb-3 sm:col-span-1 sm:py-2">
                   <span
-                    className="block h-4 border-2 border-black"
+                    className="block h-4 border border-black"
                     style={{
                       width: `${row.width}%`,
                       backgroundColor: i === grades.length - 1 ? RED : '#000',
@@ -366,13 +362,13 @@ export default function Page() {
           <SectionHeading id="decisions" index="05">
             Design decisions
           </SectionHeading>
-          <div className="border-t-2 border-black">
+          <div className="border-t border-black">
             {decisions.map((item) => (
               <div
                 key={item.title}
-                className="grid gap-2 border-b-2 border-black py-4 sm:grid-cols-[16rem_1fr] sm:gap-6"
+                className="grid gap-2 border-b border-black py-4 sm:grid-cols-[16rem_1fr] sm:gap-6"
               >
-                <p className="text-base font-black uppercase leading-tight tracking-tight">
+                <p className="text-base font-semibold uppercase leading-tight tracking-tight">
                   {item.title}
                 </p>
                 <p className="text-base">{item.body}</p>
@@ -392,17 +388,17 @@ export default function Page() {
           </SectionHeading>
           <div className="space-y-6">
             {difficulties.map((item, index) => (
-              <div key={item.title} className="border-2 border-black">
-                <div className="flex items-stretch border-b-2 border-black">
-                  <span className="flex w-12 shrink-0 items-center justify-center border-r-2 border-black font-mono text-sm tabular-nums">
+              <div key={item.title} className="border border-black">
+                <div className="flex items-stretch border-b border-black">
+                  <span className="flex w-12 shrink-0 items-center justify-center border-r border-black font-mono text-sm tabular-nums">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="px-4 py-2 text-base font-black uppercase leading-tight tracking-tight">
+                  <h3 className="px-4 py-2 text-base font-semibold uppercase leading-tight tracking-tight">
                     {item.title}
                   </h3>
                 </div>
                 <p className="px-4 py-3 text-base">{item.problem}</p>
-                <div className="flex border-t-2 border-dashed border-black">
+                <div className="flex border-t border-dashed border-black">
                   <span
                     className="shrink-0 px-3 py-3 font-mono text-xs font-bold uppercase text-white"
                     style={{ backgroundColor: RED }}
@@ -429,12 +425,12 @@ export default function Page() {
             ))}
           </ul>
 
-          <div className="mt-16 grid border-2 border-black sm:grid-cols-2">
+          <div className="mt-16 grid border border-black sm:grid-cols-2">
             <a
               href="https://chess-coach-kkzq.onrender.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="border-b-2 border-black px-5 py-6 text-2xl font-black uppercase tracking-tight text-white hover:bg-black sm:border-r-2 sm:border-b-0"
+              className="border-b border-black px-5 py-6 text-2xl font-semibold uppercase tracking-tight text-white hover:bg-black sm:border-r sm:border-b-0"
               style={{ backgroundColor: RED }}
             >
               Play it live ↗
@@ -443,7 +439,7 @@ export default function Page() {
               href="https://github.com/I-Asous/CUNYTechPrepC12"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-6 text-2xl font-black uppercase tracking-tight hover:bg-black hover:text-white"
+              className="px-5 py-6 text-2xl font-semibold uppercase tracking-tight hover:bg-black hover:text-white"
             >
               View on GitHub ↗
             </a>

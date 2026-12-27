@@ -237,7 +237,7 @@ export default function Page() {
           href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2521037"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-16 flex items-center justify-between border-2 border-ink bg-signal px-5 py-6 text-2xl font-black uppercase tracking-tight text-paper transition-colors hover:bg-ink"
+          className="mt-16 flex items-baseline justify-between border-y border-ink py-4 text-3xl font-semibold tracking-tight hover:bg-ink hover:text-paper"
         >
           NSF Award #2521037 ↗
         </a>

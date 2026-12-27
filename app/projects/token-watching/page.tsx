@@ -179,7 +179,7 @@ export default function Page() {
             width={1200}
             height={675}
             unoptimized
-            className="block h-auto w-full border-2 border-ink"
+            className="block h-auto w-full border border-ink"
           />
           <figcaption className="mt-2 text-sm text-neutral-600">
             One prompt moving through the pipeline. Every step before the
@@ -306,7 +306,7 @@ export default function Page() {
             </thead>
             <tbody className="tabular-nums text-neutral-600">
               {calibration.map((row) => (
-                <tr key={row.check} className="border-t-2 border-ink">
+                <tr key={row.check} className="border-t border-ink">
                   <td className="py-2 pr-4">{row.check}</td>
                   <td className="py-2 pr-4">{row.caught}</td>
                   <td className="py-2 pr-4">{row.rejected}</td>
@@ -367,7 +367,7 @@ export default function Page() {
           href="https://github.com/Token-Watching/TokenWatching"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-16 flex items-center justify-between border-2 border-ink bg-signal px-5 py-6 text-2xl font-black uppercase tracking-tight text-paper transition-colors hover:bg-ink"
+          className="mt-16 flex items-baseline justify-between border-y border-ink py-4 text-3xl font-semibold tracking-tight hover:bg-ink hover:text-paper"
         >
           View on GitHub ↗
         </a>

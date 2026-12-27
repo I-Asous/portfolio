@@ -4,16 +4,15 @@ import { bio, certificates, projects, roles } from 'app/lib/content'
 
 export const metadata = { title: 'README.md' }
 
-const link = 'underline decoration-2 underline-offset-4 hover:bg-signal hover:text-paper hover:no-underline'
+const link = 'underline decoration-1 underline-offset-4 hover:bg-ink hover:text-paper hover:no-underline'
 
-// Markdown syntax, kept visible but quiet.
 function Md({ children }: { children: ReactNode }) {
   return <span className="text-signal">{children}</span>
 }
 
 function H2({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="mt-10 mb-3 scroll-mt-16 font-bold uppercase">
+    <h2 id={id} className="mt-10 mb-3 scroll-mt-16 font-semibold uppercase">
       <Md>## </Md>
       {children}
     </h2>
@@ -25,21 +24,21 @@ export default function Page() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="label flex items-stretch border-b-2 border-ink">
+      <div className="label flex items-stretch border-b border-ink">
         <span className="bg-ink px-4 py-2 text-paper">README.md</span>
-        <span className="border-r-2 border-ink px-4 py-2">text/markdown</span>
+        <span className="border-r border-ink px-4 py-2">text/markdown</span>
         <span className="hidden px-4 py-2 sm:block">Built {updated}</span>
         <a
           href="/resume.pdf"
           target="_blank"
-          className="ml-auto border-l-2 border-ink px-4 py-2 hover:bg-ink hover:text-paper"
+          className="ml-auto border-l border-ink px-4 py-2 hover:bg-ink hover:text-paper"
         >
           Raw: résumé.pdf ↓
         </a>
       </div>
 
       <article className="mx-auto w-full max-w-4xl px-4 py-10 font-mono text-[15px] leading-relaxed md:py-16">
-        <h1 className="text-[clamp(2rem,6vw,4rem)] font-bold uppercase leading-none tracking-tight">
+        <h1 className="text-[clamp(2rem,6vw,4rem)] font-semibold uppercase leading-none tracking-tight">
           <Md># </Md>Islam Asous
         </h1>
 

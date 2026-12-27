@@ -1,9 +1,3 @@
-// Shared between the drawing API and the client drawing surface.
-//
-// A drawing is a list of strokes; each stroke is a flat list of integer
-// coordinates [x0, y0, x1, y1, ...] inside a fixed CANVAS_WIDTH x
-// CANVAS_HEIGHT box, so drawings render identically at any display size.
-
 export const CANVAS_WIDTH = 400
 export const CANVAS_HEIGHT = 500
 export const STROKE_WIDTH = 3
@@ -49,8 +43,6 @@ export function validateStrokes(value: unknown): Strokes | null {
   return strokes
 }
 
-// SVG path data for one stroke. A single tap becomes a short dot so it still
-// shows up.
 export function strokeToPath(stroke: number[]) {
   if (stroke.length === 2) {
     return `M${stroke[0]} ${stroke[1]}h0.01`

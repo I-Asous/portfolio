@@ -8,22 +8,22 @@ import { Header } from './components/header'
 import { Footer } from './components/footer'
 import { Intro } from './components/intro'
 import { baseUrl } from './sitemap'
+import { blurb } from './lib/content'
 
-const description =
-  'NYC-based software engineer and CS student at CUNY Hunter, building multi-agent AI systems, reinforcement-learning testbeds and full-stack products. Previously at NYC DOT and Clemson University.'
+const description = blurb.replace(/\s+/g, ' ')
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Islam Asous: Software Engineer, AI & Full-Stack',
+    default: 'Islam Asous : Portfolio',
     template: '%s | Islam Asous',
   },
   description,
   openGraph: {
-    title: 'Islam Asous: Software Engineer, AI & Full-Stack',
+    title: 'islam ASOUS',
     description,
     url: baseUrl,
-    siteName: 'Islam Asous',
+    siteName: 'islam ASOUS',
     locale: 'en_US',
     type: 'website',
   },
@@ -52,7 +52,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Hide the intro before first paint if it already played this session */}
         <script
           dangerouslySetInnerHTML={{
             __html: `try{if(sessionStorage.getItem('intro-seen'))document.documentElement.classList.add('intro-seen')}catch(e){}`,

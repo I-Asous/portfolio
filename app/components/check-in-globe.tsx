@@ -30,8 +30,6 @@ const PIN_NEEDLE_HEIGHT = 6
 const PIN_BALL_RADIUS = 2.4
 const UP = new THREE.Vector3(0, 1, 0)
 
-// Matches three-globe's own polar2Cartesian (GLOBE_RADIUS cancels out since
-// we only need the *direction*, not the magnitude).
 function radialDirection(lat: number, lng: number) {
   const phi = ((90 - lat) * Math.PI) / 180
   const theta = ((90 - lng) * Math.PI) / 180
@@ -39,11 +37,6 @@ function radialDirection(lat: number, lng: number) {
   return new THREE.Vector3(phiSin * Math.cos(theta), Math.cos(phi), phiSin * Math.sin(theta))
 }
 
-// Builds a map-pin marker: a thin needle rooted at the globe surface with a
-// round head at the outer end, rotated so it points radially outward at the
-// given lat/lng. (three-globe's own `objectFacesSurface` does NOT do this —
-// verified numerically that its rotation formula doesn't align with the
-// true surface normal — so the orientation is computed directly here.)
 function createPinObject(lat: number, lng: number, ballColor: string) {
   const group = new THREE.Group()
 
@@ -94,13 +87,9 @@ function saveOwnedPins(pins: Record<number, OwnedPin>) {
   try {
     window.localStorage.setItem(OWNED_PINS_KEY, JSON.stringify(pins))
   } catch {
-    // localStorage unavailable (private browsing, etc.) — ownership just won't persist
   }
 }
 
-// Stable accessors: `objectThreeObject` changing reference makes three-globe
-// discard and rebuild every pin mesh, so these must not close over state —
-// everything they need lives on the data point itself.
 const objectLat = (d: unknown) => (d as GlobePoint).lat
 const objectLng = (d: unknown) => (d as GlobePoint).lng
 const objectThreeObject = (d: unknown) => {
@@ -145,9 +134,6 @@ export function CheckInGlobe({
     setOwnedPins(loadOwnedPins())
   }, [])
 
-  // A ref callback (rather than a plain object ref) guarantees we notice the
-  // moment react-globe.gl's lazily-loaded instance actually mounts, since it
-  // can attach on a render where nothing else we depend on changed.
   const setGlobeRef = useCallback((instance: GlobeMethods | null) => {
     globeRef.current = instance
     if (instance) setGlobeReady(true)

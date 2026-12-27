@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type CSSProperties } from 'react'
 
-// Add as many as you like: one is picked at random on each visit
 const QUOTES: { text: string; author: string }[] = [
   { text: 'my garden lady says the future is now.', author: 'Smino' },
   { text: 'Cuéntame, ¿qué ha sido de ti?', author: 'LATIN MAFIA' },
@@ -59,13 +58,6 @@ const QUOTES: { text: string; author: string }[] = [
   { text: 'The waves bring clarity', author: 'Tom Misch' },
   { text: 'Reality is really hard to see', author: 'MELODOWNZ' },
   { text: 'But never have no fear, Im always back again', author: 'Greentea Peng' },
-  //{ text: 'another quote here', author: 'Someone' },
-  // { text: 'another quote here', author: 'Someone' },
-  // { text: 'another quote here', author: 'Someone' },
-  // { text: 'another quote here', author: 'Someone' },
-  // { text: 'another quote here', author: 'Someone' },
-  // { text: 'another quote here', author: 'Someone' },
-  // { text: 'another quote here', author: 'Someone' },
 
 ]
 
@@ -75,7 +67,6 @@ const LAST_QUOTE_KEY = 'intro-last-quote'
 
 type Phase = 'show' | 'leaving' | 'done'
 
-// Random quote, never the same one as last visit
 function pickQuote() {
   let last: string | null = null
   try {
@@ -91,10 +82,8 @@ function pickQuote() {
 
 export function Intro() {
   const [phase, setPhase] = useState<Phase>('show')
-  // Picked on the client so the server and browser don't disagree
   const [quote, setQuote] = useState<(typeof QUOTES)[number] | null>(null)
 
-  // Pick a quote and start the countdown on every load
   useEffect(() => {
     setQuote(pickQuote())
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -102,7 +91,6 @@ export function Intro() {
     return () => clearTimeout(t)
   }, [])
 
-  // Let people skip with any key
   useEffect(() => {
     if (phase !== 'show') return
     const skip = () => setPhase('leaving')
@@ -110,7 +98,6 @@ export function Intro() {
     return () => window.removeEventListener('keydown', skip)
   }, [phase])
 
-  // After the fade, unmount
   useEffect(() => {
     if (phase !== 'leaving') return
     const t = setTimeout(() => setPhase('done'), FADE_MS)
@@ -125,32 +112,29 @@ export function Intro() {
       role="presentation"
       onClick={() => setPhase('leaving')}
       style={{ transitionDuration: `${FADE_MS}ms` }}
-      className={`fixed inset-0 z-50 flex cursor-pointer flex-col bg-ink text-paper transition-opacity ease-out ${
+      className={`fixed inset-0 z-50 flex cursor-pointer flex-col bg-paper text-ink transition-opacity ease-out ${
         phase === 'leaving' ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
-      <div className="label flex justify-between border-b-2 border-paper/20 px-4 py-3">
-        <span>
-          <span className="mr-2 inline-block size-2.5 bg-signal align-middle" />
-          On repeat
-        </span>
-        <span className="opacity-60">Click or press any key</span>
+      <div className="label flex justify-between border-b border-ink px-4 py-3">
+        <span>On repeat</span>
+        <span>Click or press any key</span>
       </div>
       <div className="flex flex-1 items-center px-4 md:px-10">
         {quote && (
           <figure className="intro-quote max-w-6xl">
-            <blockquote className="title text-[clamp(2.25rem,6.5vw,6.5rem)] font-black uppercase leading-[0.9] tracking-[-0.045em]">
+            <blockquote className="title text-[clamp(2.25rem,6.2vw,6.25rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
               &ldquo;{quote.text}&rdquo;
             </blockquote>
-            <figcaption className="label mt-6 text-sm">
-              <span className="text-signal">—</span> {quote.author}
+            <figcaption className="outline-text mt-4 text-[clamp(2rem,5vw,5rem)] font-semibold leading-none tracking-[-0.04em]">
+              {quote.author}
             </figcaption>
           </figure>
         )}
       </div>
-      <div className="h-2 bg-paper/10">
+      <div className="h-px bg-neutral-200">
         <div
-          className="intro-progress h-full bg-signal"
+          className="intro-progress h-full bg-ink"
           style={{ '--intro-hold': `${HOLD_MS}ms` } as CSSProperties}
         />
       </div>

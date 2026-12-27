@@ -26,8 +26,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 })
   }
 
-  // Honeypot: bots tend to fill every field, including ones hidden from
-  // real users via CSS. Pretend success without writing anything.
   if (typeof body.website === 'string' && body.website.trim() !== '') {
     return NextResponse.json({ ok: true })
   }

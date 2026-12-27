@@ -187,7 +187,7 @@ export default function Page() {
             width={1547}
             height={750}
             unoptimized
-            className="block h-auto w-full border-2 border-ink"
+            className="block h-auto w-full border border-ink"
           />
           <figcaption className="mx-auto mt-2 max-w-5xl px-5 text-sm md:px-0 label normal-case tracking-normal">
             The replay viewer on the 100×100 gauntlet: five agents stepped
@@ -283,7 +283,7 @@ export default function Page() {
             </thead>
             <tbody className="tabular-nums text-neutral-600">
               {detectors.map((row) => (
-                <tr key={row.detector} className="border-t-2 border-ink">
+                <tr key={row.detector} className="border-t border-ink">
                   <td className="py-2 pr-4">{row.detector}</td>
                   <td className="py-2 pr-4">{row.recall}</td>
                   <td className="py-2 pr-4">{row.falseAlarm}</td>
@@ -311,7 +311,7 @@ export default function Page() {
             </thead>
             <tbody className="tabular-nums text-neutral-600">
               {rules.map((row) => (
-                <tr key={row.rule} className="border-t-2 border-ink">
+                <tr key={row.rule} className="border-t border-ink">
                   <td className="py-2 pr-4">{row.rule}</td>
                   <td className="py-2 pr-4">{row.kind}</td>
                   <td className="py-2 pr-4">{row.before}</td>
@@ -391,7 +391,7 @@ export default function Page() {
           href="https://github.com/I-Asous/Gridlock"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-16 flex items-center justify-between border-2 border-ink bg-signal px-5 py-6 text-2xl font-black uppercase tracking-tight text-paper transition-colors hover:bg-ink"
+          className="mt-16 flex items-baseline justify-between border-y border-ink py-4 text-3xl font-semibold tracking-tight hover:bg-ink hover:text-paper"
         >
           View on GitHub ↗
         </a>

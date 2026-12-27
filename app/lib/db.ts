@@ -2,9 +2,6 @@ import { Pool } from 'pg'
 
 const rawConnectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL
 
-// Neon connection strings include `sslmode=require`, which makes pg's own
-// connection-string parser emit a deprecation warning about future libpq
-// semantics. Strip it and set SSL behavior explicitly instead.
 let connectionString = rawConnectionString
 let requiresSsl = false
 if (rawConnectionString) {
