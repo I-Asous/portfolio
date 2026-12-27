@@ -1,7 +1,14 @@
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import {
+  CaseHero,
+  MetaGrid,
+  SectionHeading,
+  SectionNav,
+  TechStrip,
+} from 'app/components/case-study'
 
-const linkClass = 'underline underline-offset-4 hover:no-underline'
+const linkClass =
+  'underline decoration-2 underline-offset-4 hover:bg-signal hover:text-paper hover:no-underline'
 
 const meta = [
   { label: 'Role', value: 'Software engineer, extension' },
@@ -97,67 +104,21 @@ const difficulties = [
   },
 ]
 
-function SectionHeading({
-  id,
-  index,
-  children,
-}: {
-  id: string
-  index: string
-  children: ReactNode
-}) {
-  return (
-    <div id={id} className="mt-16 mb-5 scroll-mt-8 text-sm uppercase">
-      <span className="block tabular-nums">{Number(index)}</span>
-      <h2>{children}</h2>
-    </div>
-  )
-}
-
 const bodyClass = 'mb-4'
 
 export default function Page() {
   return (
-    <div className="md:overflow-y-auto">
-      <header className="px-5 pt-10 pb-12 text-center md:pt-16">
-        <p className="mb-4 text-sm uppercase">Case study</p>
-        <h1 className="title mx-auto max-w-3xl text-[clamp(1.7rem,3.3vw,2.7rem)] leading-[1.15] lowercase">
-          chronos: giving a silent research extension a voice.
-        </h1>
-      </header>
-      <article className="mx-auto max-w-2xl px-5 pb-20 text-lg leading-snug">
-        <p className="mb-8">
-          Reminders and announcements that reach study participants, built
-          inside a Manifest V3 browser extension.
-        </p>
-
-        <dl className="mb-6 grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-4">
-          {meta.map((item) => (
-            <div key={item.label}>
-              <dt className="uppercase">{item.label}</dt>
-              <dd className="text-neutral-600">
-                {item.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mb-6 flex flex-wrap gap-x-3 gap-y-1 text-sm uppercase text-neutral-600">
-          {tech.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-
-        <nav
-          aria-label="On this page"
-          className="flex flex-wrap gap-x-4 gap-y-1 text-sm uppercase"
-        >
-          {sections.map((section) => (
-            <a key={section.id} href={`#${section.id}`} className={linkClass}>
-              {section.label}
-            </a>
-          ))}
-        </nav>
+    <div>
+      <CaseHero
+        context="Project Sisyphus · HATlab, Clemson"
+        title="Chronos"
+        headline="Giving a silent research extension a voice."
+        lede="Reminders and announcements that reach study participants, built inside a Manifest V3 browser extension."
+      />
+      <MetaGrid items={meta} />
+      <TechStrip items={tech} />
+      <article className="mx-auto max-w-3xl px-5 pb-20 text-lg leading-snug">
+        <SectionNav sections={sections} />
 
         <SectionHeading id="overview" index="01">
           Overview
@@ -167,7 +128,7 @@ export default function Page() {
           study into secure-authentication usability. It quietly records auth
           events (logins, MFA prompts, logouts) as participants go about their
           normal browsing, and feeds the read-only analytics dashboard built in{' '}
-          <Link href="/projects" className={linkClass}>
+          <Link href="/#sisyphus" className={linkClass}>
             Project Sisyphus
           </Link>
           .
@@ -276,7 +237,7 @@ export default function Page() {
           href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2521037"
           target="_blank"
           rel="noopener noreferrer"
-          className={`mt-12 inline-block text-sm uppercase ${linkClass}`}
+          className="mt-16 flex items-center justify-between border-2 border-ink bg-signal px-5 py-6 text-2xl font-black uppercase tracking-tight text-paper transition-colors hover:bg-ink"
         >
           NSF Award #2521037 ↗
         </a>

@@ -1,14 +1,20 @@
 import Image from 'next/image'
-import type { ReactNode } from 'react'
+import {
+  CaseHero,
+  MetaGrid,
+  SectionHeading,
+  SectionNav,
+  StatGrid,
+  TechStrip,
+} from 'app/components/case-study'
 
 export const metadata = { title: 'Chess Coach' }
 
 // Brutalist take on the case-study template: exposed grid, heavy rules, hard
 // offset shadows, monospace labels and one accent color borrowed from the
 // app's own red ink.
-const RED = '#d33a22'
+const RED = 'var(--color-signal)'
 
-const mono = 'font-mono text-xs uppercase tracking-wider'
 
 const meta = [
   { label: 'Role', value: 'Full stack: coach, bots, 3D, online play, deploy' },
@@ -160,33 +166,6 @@ const limits = [
   'Next: an LLM layer that phrases the facts the engine and rules already produce, rather than replacing them.',
 ]
 
-function SectionHeading({
-  id,
-  index,
-  children,
-}: {
-  id: string
-  index: string
-  children: ReactNode
-}) {
-  return (
-    <div
-      id={id}
-      className="mt-20 mb-8 flex scroll-mt-8 items-stretch border-[3px] border-black"
-    >
-      <span
-        className="flex w-16 shrink-0 items-center justify-center border-r-[3px] border-black text-2xl font-black tabular-nums sm:w-24 sm:text-4xl"
-        style={{ backgroundColor: RED, color: '#fff' }}
-      >
-        {index}
-      </span>
-      <h2 className="flex-1 bg-black px-4 py-3 text-xl font-black uppercase leading-none tracking-tight text-white sm:text-3xl">
-        {children}
-      </h2>
-    </div>
-  )
-}
-
 function Figure({
   src,
   alt,
@@ -201,7 +180,7 @@ function Figure({
   return (
     <figure className="my-10">
       <div
-        className="border-[3px] border-black bg-white"
+        className="border-2 border-black bg-white"
         style={{ boxShadow: `10px 10px 0 0 ${RED}` }}
       >
         <Image
@@ -213,7 +192,7 @@ function Figure({
           className="block h-auto w-full"
         />
       </div>
-      <figcaption className="mt-5 flex border-[3px] border-black">
+      <figcaption className="mt-5 flex border-2 border-black">
         <span className="shrink-0 bg-black px-3 py-2 font-mono text-xs uppercase text-white">
           Fig. {index}
         </span>
@@ -227,40 +206,16 @@ const bodyClass = 'mb-4'
 
 export default function Page() {
   return (
-    <div className="md:overflow-y-auto">
-      <div className="mx-auto max-w-5xl px-5 pt-10 pb-24 md:pt-14">
-        {/* Hero */}
-        <header className="border-[3px] border-black">
-          <div className="flex items-center justify-between border-b-[3px] border-black px-4 py-2">
-            <span className={mono}>Case study</span>
-            <span className={mono}>CUNY Tech Prep · C12</span>
-          </div>
-          <h1 className="px-4 pt-6 pb-4 text-[clamp(3rem,11vw,8.5rem)] font-black uppercase leading-[0.85] tracking-tighter">
-            Chess
-            <br />
-            <span style={{ color: RED }}>Coach</span>
-          </h1>
-          <p className="border-t-[3px] border-black px-4 py-4 text-xl leading-snug sm:text-2xl">
-            A place to play, practice and learn chess, with a coach that grades
-            every move and explains it in plain language.
-          </p>
-        </header>
-
-        <dl className="grid grid-cols-2 gap-[3px] border-x-[3px] border-b-[3px] border-black bg-black sm:grid-cols-4">
-          {meta.map((item) => (
-            <div key={item.label} className="bg-white p-4">
-              <dt className={mono}>{item.label}</dt>
-              <dd className="mt-1 text-sm leading-snug">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="flex flex-wrap gap-x-4 gap-y-1 border-x-[3px] border-b-[3px] border-black bg-black px-4 py-3 font-mono text-xs uppercase text-white">
-          {tech.map((item) => (
-            <span key={item}>/ {item}</span>
-          ))}
-        </div>
-
+    <div>
+      <CaseHero
+        context="CUNY Tech Prep · Cohort 12 · Nov 2026"
+        title="Chess Coach"
+        headline="A place to play, practice and learn chess, with a coach that grades every move and explains it in plain language."
+      />
+      <MetaGrid items={meta} />
+      <StatGrid items={stats} />
+      <TechStrip items={tech} />
+      <div className="mx-auto max-w-5xl px-5 pb-24">
         <Figure
           src="/projects/chess-coach/coach.jpg"
           alt="Chess Coach mid-game: the coach panel grades each move and flags 3…Nf6 as a blunder that allows Qxf7#."
@@ -268,31 +223,7 @@ export default function Page() {
           caption="Coach Rook flags 3…Nf6 as a blunder, names the mate it allows (Qxf7#) and the move that was better (g6). The move list marks it ??."
         />
 
-        <div className="grid grid-cols-2 gap-[3px] border-[3px] border-black bg-black sm:grid-cols-4">
-          {stats.map((item) => (
-            <div key={item.label} className="bg-white p-4">
-              <p className="text-5xl font-black leading-none tabular-nums">
-                {item.value}
-              </p>
-              <p className="mt-2 text-sm leading-snug">{item.label}</p>
-            </div>
-          ))}
-        </div>
-
-        <nav
-          aria-label="On this page"
-          className="mt-8 flex flex-wrap gap-2 font-mono text-xs uppercase"
-        >
-          {sections.map((section, i) => (
-            <a
-              key={section.id}
-              href={`#${section.id}`}
-              className="border-2 border-black px-2 py-1 hover:bg-black hover:text-white"
-            >
-              {String(i + 1).padStart(2, '0')} {section.label}
-            </a>
-          ))}
-        </nav>
+        <SectionNav sections={sections} />
 
         <article className="text-lg leading-snug">
           <SectionHeading id="overview" index="01">
@@ -336,7 +267,7 @@ export default function Page() {
           <SectionHeading id="built" index="03">
             What I built
           </SectionHeading>
-          <div className="grid gap-[3px] border-[3px] border-black bg-black sm:grid-cols-2">
+          <div className="grid gap-[2px] border-2 border-black bg-black sm:grid-cols-2">
             {built.map((item, i) => (
               <div
                 key={item.title}
@@ -391,8 +322,8 @@ export default function Page() {
               gave away.
             </p>
           </div>
-          <div className="mt-6 border-[3px] border-black">
-            <div className="grid grid-cols-[7.5rem_1fr] border-b-[3px] border-black bg-black font-mono text-xs uppercase text-white sm:grid-cols-[10rem_15rem_1fr]">
+          <div className="mt-6 border-2 border-black">
+            <div className="grid grid-cols-[7.5rem_1fr] border-b-2 border-black bg-black font-mono text-xs uppercase text-white sm:grid-cols-[10rem_15rem_1fr]">
               <span className="px-3 py-2">Grade</span>
               <span className="px-3 py-2">Win chance lost</span>
               <span className="hidden px-3 py-2 sm:block">Scale</span>
@@ -435,11 +366,11 @@ export default function Page() {
           <SectionHeading id="decisions" index="05">
             Design decisions
           </SectionHeading>
-          <div className="border-t-[3px] border-black">
+          <div className="border-t-2 border-black">
             {decisions.map((item) => (
               <div
                 key={item.title}
-                className="grid gap-2 border-b-[3px] border-black py-4 sm:grid-cols-[16rem_1fr] sm:gap-6"
+                className="grid gap-2 border-b-2 border-black py-4 sm:grid-cols-[16rem_1fr] sm:gap-6"
               >
                 <p className="text-base font-black uppercase leading-tight tracking-tight">
                   {item.title}
@@ -461,9 +392,9 @@ export default function Page() {
           </SectionHeading>
           <div className="space-y-6">
             {difficulties.map((item, index) => (
-              <div key={item.title} className="border-[3px] border-black">
-                <div className="flex items-stretch border-b-[3px] border-black">
-                  <span className="flex w-12 shrink-0 items-center justify-center border-r-[3px] border-black font-mono text-sm tabular-nums">
+              <div key={item.title} className="border-2 border-black">
+                <div className="flex items-stretch border-b-2 border-black">
+                  <span className="flex w-12 shrink-0 items-center justify-center border-r-2 border-black font-mono text-sm tabular-nums">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <h3 className="px-4 py-2 text-base font-black uppercase leading-tight tracking-tight">
@@ -498,12 +429,12 @@ export default function Page() {
             ))}
           </ul>
 
-          <div className="mt-16 grid border-[3px] border-black sm:grid-cols-2">
+          <div className="mt-16 grid border-2 border-black sm:grid-cols-2">
             <a
               href="https://chess-coach-kkzq.onrender.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="border-b-[3px] border-black px-5 py-6 text-2xl font-black uppercase tracking-tight text-white hover:bg-black sm:border-r-[3px] sm:border-b-0"
+              className="border-b-2 border-black px-5 py-6 text-2xl font-black uppercase tracking-tight text-white hover:bg-black sm:border-r-2 sm:border-b-0"
               style={{ backgroundColor: RED }}
             >
               Play it live ↗

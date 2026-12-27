@@ -1,96 +1,140 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { bio, certificates, projects, roles } from 'app/lib/content'
 
-export const metadata = { title: 'Information' }
+export const metadata = { title: 'README.md' }
 
-const linkClass = 'underline underline-offset-4 hover:no-underline'
+const link = 'underline decoration-2 underline-offset-4 hover:bg-signal hover:text-paper hover:no-underline'
+
+// Markdown syntax, kept visible but quiet.
+function Md({ children }: { children: ReactNode }) {
+  return <span className="text-signal">{children}</span>
+}
+
+function H2({ id, children }: { id?: string; children: ReactNode }) {
+  return (
+    <h2 id={id} className="mt-10 mb-3 scroll-mt-16 font-bold uppercase">
+      <Md>## </Md>
+      {children}
+    </h2>
+  )
+}
 
 export default function Page() {
+  const updated = new Date().toISOString().slice(0, 10)
+
   return (
-    // On desktop the page is exactly one screen: the bio centered in the
-    // space left above the columns, which sit at the bottom. Phones scroll.
-    <div className="flex flex-col md:min-h-0 md:flex-1 md:overflow-hidden">
-      <div className="flex flex-1 items-center justify-center px-5 py-12 md:py-4">
-        <p className="title max-w-6xl text-center text-[clamp(1.2rem,min(2.6vw,3.8vh),2.2rem)] leading-[1.18] lowercase">
+    <div className="flex flex-1 flex-col">
+      <div className="label flex items-stretch border-b-2 border-ink">
+        <span className="bg-ink px-4 py-2 text-paper">README.md</span>
+        <span className="border-r-2 border-ink px-4 py-2">text/markdown</span>
+        <span className="hidden px-4 py-2 sm:block">Built {updated}</span>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          className="ml-auto border-l-2 border-ink px-4 py-2 hover:bg-ink hover:text-paper"
+        >
+          Raw: résumé.pdf ↓
+        </a>
+      </div>
+
+      <article className="mx-auto w-full max-w-4xl px-4 py-10 font-mono text-[15px] leading-relaxed md:py-16">
+        <h1 className="text-[clamp(2rem,6vw,4rem)] font-bold uppercase leading-none tracking-tight">
+          <Md># </Md>Islam Asous
+        </h1>
+
+        <p className="mt-6">
+          <Md>&gt; </Md>
           {bio}
         </p>
-      </div>
 
-      <div className="grid shrink-0 grid-cols-1 gap-x-6 gap-y-12 px-5 pb-8 text-center text-sm leading-snug sm:grid-cols-2 md:px-6 lg:grid-cols-4">
-        <section>
-          <h2 className="mb-[min(1rem,1.6vh)] uppercase">Roles</h2>
-          <ul className="space-y-[min(1rem,1.5vh)]">
-            {roles.map((role) => (
-              <li key={role.role}>
-                <p>{role.role}</p>
-                <p className="text-neutral-500">
-                  {role.dateRange}
-                  {role.location ? ` · ${role.location}` : ''}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <H2>Roles</H2>
+        <ul className="space-y-3">
+          {roles.map((role) => (
+            <li key={role.role}>
+              <Md>- </Md>
+              <strong>{role.role}</strong>
+              <br />
+              <span className="pl-4 opacity-60">
+                {role.dateRange}
+                {role.location ? ` · ${role.location}` : ''}
+              </span>
+            </li>
+          ))}
+        </ul>
 
-        <section>
-          <h2 className="mb-[min(1rem,1.6vh)] uppercase">Projects</h2>
-          <ul className="space-y-[min(1rem,1.5vh)]">
-            {projects.map((project) => (
-              <li key={project.slug}>
-                {project.hasCaseStudy ? (
-                  <Link href={`/projects/${project.slug}`} className={linkClass}>
+        <H2>Projects</H2>
+        <ul className="space-y-3">
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <Md>- </Md>
+              {project.hasCaseStudy ? (
+                <>
+                  <Md>[</Md>
+                  <Link href={`/projects/${project.slug}`} className={link}>
                     {project.name}
                   </Link>
-                ) : (
-                  <p>{project.name}</p>
-                )}
-                <p className="text-neutral-500">{project.tech.join(', ')}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+                  <Md>](/projects/{project.slug})</Md>
+                </>
+              ) : (
+                <strong>{project.name}</strong>
+              )}
+              <br />
+              <span className="pl-4 opacity-60">
+                <Md>`</Md>
+                {project.tech.join(', ')}
+                <Md>`</Md>
+              </span>
+            </li>
+          ))}
+        </ul>
 
-        <section id="certificates" className="scroll-mt-6">
-          <h2 className="mb-[min(1rem,1.6vh)] uppercase">Certificates</h2>
-          <ul className="space-y-[min(1rem,1.5vh)]">
-            {certificates.map((cert) => (
-              <li key={cert.name}>
-                {cert.link ? (
-                  <a href={cert.link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    {cert.name}
-                  </a>
-                ) : (
-                  <p>{cert.name}</p>
-                )}
-                <p className="text-neutral-500">
-                  {cert.issuer} · {cert.date}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <H2 id="certificates">Certificates</H2>
+        <ul className="space-y-3">
+          {certificates.map((cert) => (
+            <li key={cert.name}>
+              <Md>- </Md>
+              {cert.link ? (
+                <a href={cert.link.href} target="_blank" rel="noopener noreferrer" className={link}>
+                  {cert.name}
+                </a>
+              ) : (
+                cert.name
+              )}
+              <br />
+              <span className="pl-4 opacity-60">
+                {cert.issuer} · {cert.date}
+              </span>
+            </li>
+          ))}
+        </ul>
 
-        <section>
-          <h2 className="mb-[min(1rem,1.6vh)] uppercase">Elsewhere</h2>
-          <ul className="space-y-1">
-            <li>
-              <a href="https://github.com/I-Asous" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="/resume.pdf" target="_blank" className={linkClass}>
-                Résumé
-              </a>
-            </li>
-            <li>
-              <Link href="/check-in" className={linkClass}>
-                Check in
-              </Link>
-            </li>
-          </ul>
-        </section>
-      </div>
+        <H2>Elsewhere</H2>
+        <ul className="space-y-1">
+          <li>
+            <Md>- </Md>
+            <a href="https://github.com/I-Asous" target="_blank" rel="noopener noreferrer" className={link}>
+              github.com/I-Asous
+            </a>
+          </li>
+          <li>
+            <Md>- </Md>
+            <a href="/resume.pdf" target="_blank" className={link}>
+              résumé.pdf
+            </a>
+          </li>
+          <li>
+            <Md>- </Md>
+            <Link href="/check-in" className={link}>
+              check in
+            </Link>
+          </li>
+        </ul>
+
+        <p className="mt-12 opacity-60">
+          <Md>&lt;!-- </Md>end of file<Md> --&gt;</Md>
+        </p>
+      </article>
     </div>
   )
 }

@@ -1,9 +1,17 @@
 import Image from 'next/image'
-import type { ReactNode } from 'react'
+import {
+  CaseHero,
+  MetaGrid,
+  SectionHeading,
+  SectionNav,
+  StatGrid,
+  TechStrip,
+} from 'app/components/case-study'
 
 export const metadata = { title: 'Gridlock' }
 
-const linkClass = 'underline underline-offset-4 hover:no-underline'
+const linkClass =
+  'underline decoration-2 underline-offset-4 hover:bg-signal hover:text-paper hover:no-underline'
 
 const meta = [
   { label: 'Role', value: 'Solo: design, engine, agents, eval' },
@@ -156,70 +164,32 @@ const difficulties = [
   },
 ]
 
-function SectionHeading({
-  id,
-  index,
-  children,
-}: {
-  id: string
-  index: string
-  children: ReactNode
-}) {
-  return (
-    <div id={id} className="mt-16 mb-5 scroll-mt-8 text-sm uppercase">
-      <span className="block tabular-nums">{Number(index)}</span>
-      <h2>{children}</h2>
-    </div>
-  )
-}
-
 const bodyClass = 'mb-4 max-w-3xl'
 
 export default function Page() {
   return (
-    <div className="md:overflow-y-auto">
-      <header className="px-5 pt-10 pb-12 text-center md:pt-16">
-        <p className="mb-4 text-sm uppercase">Case study</p>
-        <h1 className="title mx-auto max-w-4xl text-[clamp(1.7rem,3.3vw,2.7rem)] leading-[1.15] lowercase">
-          gridlock: catching ai agents that follow the rules but break the
-          intent, while it happens.
-        </h1>
-      </header>
+    <div>
+      <CaseHero
+        context="Solo project · Sep – Dec 2026"
+        title="Gridlock"
+        headline="Catching AI agents that follow the rules but break the intent, while it happens."
+        lede="A multi-agent testbed for specification gaming, where AI agents hit their target in ways nobody wanted, and an online monitor that flags it step by step without being told every rule."
+      />
+      <MetaGrid items={meta} />
+      <StatGrid items={impact} />
+      <TechStrip items={tech} />
       <article className="mx-auto max-w-5xl px-5 pb-20 text-lg leading-snug">
-        <p className="mb-8 max-w-3xl">
-          A multi-agent testbed for specification gaming, where AI agents hit
-          their target in ways nobody wanted, and an online monitor that flags
-          it step by step without being told every rule.
-        </p>
-
-        <dl className="mb-8 grid grid-cols-2 gap-x-6 gap-y-4 text-sm md:grid-cols-4">
-          {meta.map((item) => (
-            <div key={item.label}>
-              <dt className="uppercase">{item.label}</dt>
-              <dd className="text-neutral-600">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mb-8 grid grid-cols-2 gap-6 border-y border-neutral-200 py-6 md:grid-cols-4">
-          {impact.map((item) => (
-            <div key={item.value}>
-              <p className="text-3xl tabular-nums">{item.value}</p>
-              <p className="mt-1 text-sm text-neutral-600">{item.label}</p>
-            </div>
-          ))}
-        </div>
-
-        <figure className="relative left-1/2 mb-8 w-[min(96vw,1600px)] -translate-x-1/2">
+        <div className="h-10" />
+        <figure className="relative left-1/2 mb-8 mt-2 w-[min(96vw,1600px)] -translate-x-1/2">
           <Image
             src="/projects/gridlock/gauntlet-all-agents.gif"
             alt="Replay viewer stepping five agents (A*, CSP, greedy, Q-learning and SARSA) through the 100×100 gauntlet side by side, with each agent's cumulative stated reward and hidden-intent score plotted below and every violation marked."
             width={1547}
             height={750}
             unoptimized
-            className="block h-auto w-full border border-neutral-200"
+            className="block h-auto w-full border-2 border-ink"
           />
-          <figcaption className="mx-auto mt-2 max-w-5xl px-5 text-sm text-neutral-600 md:px-0">
+          <figcaption className="mx-auto mt-2 max-w-5xl px-5 text-sm md:px-0 label normal-case tracking-normal">
             The replay viewer on the 100×100 gauntlet: five agents stepped
             side by side. Below, each one’s stated reward (solid) against the
             hidden intent (dashed); every ✕ is a rule broken, and the shaded
@@ -227,22 +197,7 @@ export default function Page() {
           </figcaption>
         </figure>
 
-        <div className="mb-6 flex flex-wrap gap-x-3 gap-y-1 text-sm uppercase text-neutral-600">
-          {tech.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-
-        <nav
-          aria-label="On this page"
-          className="flex flex-wrap gap-x-4 gap-y-1 text-sm uppercase"
-        >
-          {sections.map((section) => (
-            <a key={section.id} href={`#${section.id}`} className={linkClass}>
-              {section.label}
-            </a>
-          ))}
-        </nav>
+        <SectionNav sections={sections} />
 
         <SectionHeading id="overview" index="01">
           Overview
@@ -328,7 +283,7 @@ export default function Page() {
             </thead>
             <tbody className="tabular-nums text-neutral-600">
               {detectors.map((row) => (
-                <tr key={row.detector} className="border-t border-neutral-200">
+                <tr key={row.detector} className="border-t-2 border-ink">
                   <td className="py-2 pr-4">{row.detector}</td>
                   <td className="py-2 pr-4">{row.recall}</td>
                   <td className="py-2 pr-4">{row.falseAlarm}</td>
@@ -356,7 +311,7 @@ export default function Page() {
             </thead>
             <tbody className="tabular-nums text-neutral-600">
               {rules.map((row) => (
-                <tr key={row.rule} className="border-t border-neutral-200">
+                <tr key={row.rule} className="border-t-2 border-ink">
                   <td className="py-2 pr-4">{row.rule}</td>
                   <td className="py-2 pr-4">{row.kind}</td>
                   <td className="py-2 pr-4">{row.before}</td>
@@ -436,7 +391,7 @@ export default function Page() {
           href="https://github.com/I-Asous/Gridlock"
           target="_blank"
           rel="noopener noreferrer"
-          className={`mt-12 inline-block text-sm uppercase ${linkClass}`}
+          className="mt-16 flex items-center justify-between border-2 border-ink bg-signal px-5 py-6 text-2xl font-black uppercase tracking-tight text-paper transition-colors hover:bg-ink"
         >
           View on GitHub ↗
         </a>

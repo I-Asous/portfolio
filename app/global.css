@@ -1,17 +1,42 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-geist-sans), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* One signal colour on black and white: sits between Accenture purple and
+     Salesforce blue without borrowing either brand. */
+  --color-signal: #3d2bff;
+  --color-ink: #0a0a0a;
+  --color-paper: #ffffff;
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 ::selection {
-  background-color: #000;
+  background-color: var(--color-signal);
   color: #fff;
 }
 
 html {
   min-width: 360px;
   color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-signal);
+  outline-offset: 2px;
 }
 
 /* Remove Safari input shadow on mobile */
@@ -26,6 +51,39 @@ input[type='email'] {
   text-wrap: balance;
 }
 
+/* Small uppercase monospace label: the site's second voice. In the
+   components layer so utilities such as normal-case can still override it. */
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Repeated title bands. Paused until hovered, unless the band asks to run. */
+.marquee-track {
+  animation: var(--animate-marquee);
+  animation-play-state: paused;
+}
+.marquee-run .marquee-track,
+.group:hover .marquee-track {
+  animation-play-state: running;
+}
+
+/* Native <details> without the default triangle */
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .details-toggle {
+  transform: rotate(45deg);
+}
+
 /* Intro quote overlay */
 .intro-seen #intro {
   display: none;
@@ -34,22 +92,41 @@ input[type='email'] {
 @keyframes intro-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
-    filter: blur(4px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
+  }
+}
+
+@keyframes intro-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
 .intro-quote {
-  animation: intro-in 1s ease-out 0.2s both;
+  animation: intro-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+}
+
+.intro-progress {
+  transform-origin: left;
+  animation: intro-progress var(--intro-hold, 2500ms) linear both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-quote {
+  html {
+    scroll-behavior: auto;
+  }
+  .intro-quote,
+  .intro-progress {
     animation-duration: 0.01ms;
+  }
+  .marquee-track {
+    animation: none;
   }
 }

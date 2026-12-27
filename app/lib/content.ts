@@ -71,6 +71,7 @@ export type Project = {
   tech: string[]
   description?: string[]
   link?: { href: string; label: string }
+  media?: { src: string; alt: string; width: number; height: number }
 }
 
 export const projects: Project[] = [
@@ -113,6 +114,12 @@ export const projects: Project[] = [
       'Built the Validator to name each requirement a rewrite lost. It catches 96% of meaning-changing rewrites and wrongly rejects 5% of good ones.',
       'Built the Overseer, a daily job that learns from the Validator’s mistakes and keeps a lesson only if accuracy holds.',
     ],
+    media: {
+      src: '/projects/token-watching/pipeline-flow.gif',
+      alt: 'One prompt moving through the Token Watching pipeline: auditor, local rewrite and gate run free, then the optimizer and validator run on Claude.',
+      width: 1200,
+      height: 675,
+    },
   },
   {
     slug: 'gridlock',
@@ -127,6 +134,12 @@ export const projects: Project[] = [
       'Pitted nine agent types against them, from A* and constraint-satisfaction planners to Q-learning, SARSA, DQN, PPO and A2C, and found that better exploration made tabular learners game worse.',
       'Built an online monitor that flags gaming as it happens without being told every rule: 97% of gaming episodes caught across 261 runs, no false alarms, and about 28 steps sooner than an end-of-episode audit.',
     ],
+    media: {
+      src: '/projects/gridlock/gauntlet-all-agents.gif',
+      alt: 'Replay viewer stepping five agents through the 100×100 gauntlet side by side, with stated reward and hidden intent plotted below.',
+      width: 1547,
+      height: 750,
+    },
   },
   {
     slug: 'chess-coach',
@@ -144,6 +157,12 @@ export const projects: Project[] = [
     link: {
       href: 'https://chess-coach-kkzq.onrender.com',
       label: 'Play it live',
+    },
+    media: {
+      src: '/projects/chess-coach/coach.jpg',
+      alt: 'Chess Coach mid-game: the coach panel grades each move and flags 3…Nf6 as a blunder that allows Qxf7#.',
+      width: 2000,
+      height: 1250,
     },
   },
   {
@@ -220,3 +239,85 @@ export const certificates: Certificate[] = [
   },
 ]
 
+
+// Splits "Name - Context" into its two halves for layouts that set them apart.
+export function splitName(name: string): [string, string] {
+  const [title, ...rest] = name.split(' - ')
+  return [title.replace(/^Project /, ''), rest.join(' - ')]
+}
+
+// Splits "Role @ Organization".
+export function splitRole(role: string): [string, string] {
+  const [title, ...rest] = role.split(' @ ')
+  return [title, rest.join(' @ ')]
+}
+
+// Headline figures, each one taken from a project or role above.
+export const highlights: { value: string; label: string; href?: string }[] = [
+  {
+    value: '97%',
+    label: 'of specification-gaming episodes caught live, zero false alarms',
+    href: '/projects/gridlock',
+  },
+  {
+    value: '96%',
+    label: 'of meaning-changing prompt rewrites caught by the validator agent',
+    href: '/projects/token-watching',
+  },
+  {
+    value: '600+',
+    label: 'students supported as a TA across architecture, theory & DSA',
+  },
+  {
+    value: '90%+',
+    label: 'test coverage held while shipping research features with AI tooling',
+  },
+  {
+    value: '1 of 200',
+    label: 'fellows selected for the CUNY Tech Prep data science track',
+  },
+  {
+    value: '$650K',
+    label: 'NSF-funded authentication study I build software for',
+    href: '/projects/sisyphus',
+  },
+]
+
+// What I work with, and where to see it.
+export const capabilities: {
+  area: string
+  tools: string[]
+  proof: { label: string; href: string }[]
+}[] = [
+  {
+    area: 'AI & agents',
+    tools: ['Anthropic API', 'MCP', 'Multi-agent pipelines', 'Claude Code', 'spaCy', 'Tiktoken', 'Pydantic'],
+    proof: [{ label: 'Token Watching', href: '/projects/token-watching' }],
+  },
+  {
+    area: 'ML & reinforcement learning',
+    tools: ['PyTorch', 'Stable-Baselines3', 'Gymnasium', 'PettingZoo', 'DQN / PPO / A2C', 'A* & CSP'],
+    proof: [{ label: 'Gridlock', href: '/projects/gridlock' }],
+  },
+  {
+    area: 'Full-stack',
+    tools: ['TypeScript', 'Vue 3', 'React', 'FastAPI', 'WebSockets', 'Three.js', 'TanStack Query'],
+    proof: [
+      { label: 'Sisyphus', href: '/projects/sisyphus' },
+      { label: 'Chess Coach', href: '/projects/chess-coach' },
+    ],
+  },
+  {
+    area: 'Data, cloud & security',
+    tools: ['Postgres & RLS', 'Supabase Realtime', 'OAuth', 'SQL', 'Cloudflare Workers', 'Docker', 'GIS'],
+    proof: [
+      { label: 'Sisyphus', href: '/projects/sisyphus' },
+      { label: 'Where Assets Can Stand', href: 'https://github.com/I-Asous/Where-Assets-can-Stand' },
+    ],
+  },
+  {
+    area: 'Delivery',
+    tools: ['MVP scoping', 'Change-order process', 'Status reports to leadership', 'Stakeholder requirements', 'Teaching & enablement'],
+    proof: [{ label: 'NYC DOT', href: '/#vita' }, { label: 'Hunter TA', href: '/#vita' }],
+  },
+]

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 
 // Add as many as you like: one is picked at random on each visit
 const QUOTES: { text: string; author: string }[] = [
@@ -125,20 +125,35 @@ export function Intro() {
       role="presentation"
       onClick={() => setPhase('leaving')}
       style={{ transitionDuration: `${FADE_MS}ms` }}
-      className={`fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-white px-8 transition-opacity ease-out ${
+      className={`fixed inset-0 z-50 flex cursor-pointer flex-col bg-ink text-paper transition-opacity ease-out ${
         phase === 'leaving' ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
-      {quote && (
-        <figure className="intro-quote max-w-xl text-center">
-          <blockquote className="title text-2xl tracking-tight md:text-4xl">
-            &ldquo;{quote.text}&rdquo;
-          </blockquote>
-          <figcaption className="mt-4 text-sm text-neutral-500 md:text-base">
-            {quote.author}
-          </figcaption>
-        </figure>
-      )}
+      <div className="label flex justify-between border-b-2 border-paper/20 px-4 py-3">
+        <span>
+          <span className="mr-2 inline-block size-2.5 bg-signal align-middle" />
+          On repeat
+        </span>
+        <span className="opacity-60">Click or press any key</span>
+      </div>
+      <div className="flex flex-1 items-center px-4 md:px-10">
+        {quote && (
+          <figure className="intro-quote max-w-6xl">
+            <blockquote className="title text-[clamp(2.25rem,6.5vw,6.5rem)] font-black uppercase leading-[0.9] tracking-[-0.045em]">
+              &ldquo;{quote.text}&rdquo;
+            </blockquote>
+            <figcaption className="label mt-6 text-sm">
+              <span className="text-signal">—</span> {quote.author}
+            </figcaption>
+          </figure>
+        )}
+      </div>
+      <div className="h-2 bg-paper/10">
+        <div
+          className="intro-progress h-full bg-signal"
+          style={{ '--intro-hold': `${HOLD_MS}ms` } as CSSProperties}
+        />
+      </div>
     </div>
   )
 }

@@ -1,9 +1,17 @@
 import Image from 'next/image'
-import type { ReactNode } from 'react'
+import {
+  CaseHero,
+  MetaGrid,
+  SectionHeading,
+  SectionNav,
+  StatGrid,
+  TechStrip,
+} from 'app/components/case-study'
 
 export const metadata = { title: 'Token Watching' }
 
-const linkClass = 'underline underline-offset-4 hover:no-underline'
+const linkClass =
+  'underline decoration-2 underline-offset-4 hover:bg-signal hover:text-paper hover:no-underline'
 
 const meta = [
   { label: 'Role', value: 'Agents & orchestration' },
@@ -148,61 +156,22 @@ const difficulties = [
   },
 ]
 
-function SectionHeading({
-  id,
-  index,
-  children,
-}: {
-  id: string
-  index: string
-  children: ReactNode
-}) {
-  return (
-    <div id={id} className="mt-16 mb-5 scroll-mt-8 text-sm uppercase">
-      <span className="block tabular-nums">{Number(index)}</span>
-      <h2>{children}</h2>
-    </div>
-  )
-}
-
 const bodyClass = 'mb-4 max-w-3xl'
 
 export default function Page() {
   return (
-    <div className="md:overflow-y-auto">
-      <header className="px-5 pt-10 pb-12 text-center md:pt-16">
-        <p className="mb-4 text-sm uppercase">Case study</p>
-        <h1 className="title mx-auto max-w-4xl text-[clamp(1.7rem,3.3vw,2.7rem)] leading-[1.15] lowercase">
-          token watching: a multi-agent ai system that cuts what teams spend on
-          prompts, without changing what they ask.
-        </h1>
-      </header>
+    <div>
+      <CaseHero
+        context="Capstone · CUNY Hunter · Aug – Dec 2026"
+        title="Token Watching"
+        headline="A multi-agent AI system that cuts what teams spend on prompts, without changing what they ask."
+        lede="A Chrome extension and developer tool that shows what every prompt costs in ChatGPT and Claude, and trims the waste safely. I led the AI side: the agents, how they work together, and how we proved they can be trusted."
+      />
+      <MetaGrid items={meta} />
+      <StatGrid items={impact} />
+      <TechStrip items={tech} />
       <article className="mx-auto max-w-5xl px-5 pb-20 text-lg leading-snug">
-        <p className="mb-8 max-w-3xl">
-          A Chrome extension and developer tool that shows what every prompt
-          costs in ChatGPT and Claude, and trims the waste safely. I led the AI
-          side: the agents, how they work together, and how we proved they can
-          be trusted.
-        </p>
-
-        <dl className="mb-8 grid grid-cols-2 gap-x-6 gap-y-4 text-sm md:grid-cols-4">
-          {meta.map((item) => (
-            <div key={item.label}>
-              <dt className="uppercase">{item.label}</dt>
-              <dd className="text-neutral-600">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mb-8 grid grid-cols-2 gap-6 border-y border-neutral-200 py-6 md:grid-cols-4">
-          {impact.map((item) => (
-            <div key={item.value}>
-              <p className="text-3xl tabular-nums">{item.value}</p>
-              <p className="mt-1 text-sm text-neutral-600">{item.label}</p>
-            </div>
-          ))}
-        </div>
-
+        <div className="h-10" />
         <figure className="mb-8">
           <Image
             src="/projects/token-watching/pipeline-flow.gif"
@@ -210,7 +179,7 @@ export default function Page() {
             width={1200}
             height={675}
             unoptimized
-            className="block h-auto w-full border border-neutral-200"
+            className="block h-auto w-full border-2 border-ink"
           />
           <figcaption className="mt-2 text-sm text-neutral-600">
             One prompt moving through the pipeline. Every step before the
@@ -220,22 +189,7 @@ export default function Page() {
           </figcaption>
         </figure>
 
-        <div className="mb-6 flex flex-wrap gap-x-3 gap-y-1 text-sm uppercase text-neutral-600">
-          {tech.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-
-        <nav
-          aria-label="On this page"
-          className="flex flex-wrap gap-x-4 gap-y-1 text-sm uppercase"
-        >
-          {sections.map((section) => (
-            <a key={section.id} href={`#${section.id}`} className={linkClass}>
-              {section.label}
-            </a>
-          ))}
-        </nav>
+        <SectionNav sections={sections} />
 
         <SectionHeading id="overview" index="01">
           Overview
@@ -352,7 +306,7 @@ export default function Page() {
             </thead>
             <tbody className="tabular-nums text-neutral-600">
               {calibration.map((row) => (
-                <tr key={row.check} className="border-t border-neutral-200">
+                <tr key={row.check} className="border-t-2 border-ink">
                   <td className="py-2 pr-4">{row.check}</td>
                   <td className="py-2 pr-4">{row.caught}</td>
                   <td className="py-2 pr-4">{row.rejected}</td>
@@ -413,7 +367,7 @@ export default function Page() {
           href="https://github.com/Token-Watching/TokenWatching"
           target="_blank"
           rel="noopener noreferrer"
-          className={`mt-12 inline-block text-sm uppercase ${linkClass}`}
+          className="mt-16 flex items-center justify-between border-2 border-ink bg-signal px-5 py-6 text-2xl font-black uppercase tracking-tight text-paper transition-colors hover:bg-ink"
         >
           View on GitHub ↗
         </a>

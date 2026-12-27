@@ -1,7 +1,9 @@
 import { CheckInGlobe } from 'app/components/check-in-globe'
+import { SectionBar } from 'app/components/section-bar'
 import { pool, ensureSchema, toCheckIn, type CheckInRow, type CheckIn } from 'app/lib/db'
 
 export const dynamic = 'force-dynamic'
+export const metadata = { title: 'Check in' }
 
 async function getCheckIns(): Promise<CheckIn[]> {
   try {
@@ -19,17 +21,14 @@ export default async function Page() {
   const checkIns = await getCheckIns()
 
   return (
-    <div className="md:overflow-y-auto">
-      <div className="px-5 pt-10 pb-10 text-center md:pt-14">
-        <h1 className="text-[clamp(1.7rem,3.3vw,2.7rem)] leading-[1.15]">
-          where you from?
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl">
-          Click anywhere on the globe, drop a pin, and let me know where
-          you're saying hi from.
-        </p>
-      </div>
-      <div className="mx-auto max-w-5xl px-5 pb-16 md:px-6">
+    <div>
+      <h1 className="sr-only">Check in</h1>
+      <SectionBar index="☺" title="Where you from?" aside={`(${checkIns.length} pins)`} />
+      <p className="title border-b-2 border-ink p-4 text-[clamp(1.25rem,2.2vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] md:p-6">
+        Click anywhere on the globe, drop a pin, and let me know where
+        you&apos;re saying hi from.
+      </p>
+      <div className="p-4 md:p-6">
         <CheckInGlobe initialCheckIns={checkIns} />
       </div>
     </div>
