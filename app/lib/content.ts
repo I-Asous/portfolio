@@ -121,11 +121,11 @@ export const projects: Project[] = [
     name: 'Gridlock - Multi-Agent Specification-Gaming Testbed',
     tagline:
       'A multi-agent gridworld that measures when agents follow the stated rules but break the designer’s intent.',
-    tech: ['Tabular Q-learning', 'A* search', 'Constraint satisfaction', 'AI Safety Gridworlds'],
+    tech: ['Reinforcement learning', 'Stable-Baselines3', 'Gymnasium', 'PettingZoo', 'A* search', 'Constraint satisfaction'],
     description: [
-      'Building a reproducible multi-agent gridworld that measures specification gaming (agents satisfying stated rules while violating hidden designer intent), extending the AI Safety Gridworlds framework with adversarial multi-agent scenarios.',
-      'Training a tabular Q-learning agent that discovers rule-legal loopholes through trial and error, benchmarked against A* path-planning and constraint-satisfaction agents behind a shared agent interface.',
-      'Engineering an oversight monitor that scores behavior against hidden intent and flags divergence, evaluated by detection rate, time-to-detect, and false-positive rate against a static-rule baseline.',
+      'Built a multi-agent gridworld for measuring specification gaming (agents that satisfy the stated reward while violating hidden designer intent), with 19 levels of designed loopholes up to 100×100 and Gymnasium and PettingZoo interfaces.',
+      'Pitted nine agent types against them, from A* and constraint-satisfaction planners to Q-learning, SARSA, DQN, PPO and A2C, and found that better exploration made tabular learners game worse.',
+      'Built an online monitor that flags gaming as it happens without being told every rule: 97% of gaming episodes caught across 261 runs, no false alarms, and about 28 steps sooner than an end-of-episode audit.',
     ],
   },
   {

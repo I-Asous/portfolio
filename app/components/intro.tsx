@@ -36,7 +36,7 @@ const QUOTES: { text: string; author: string }[] = [
   { text: 'I gave everything and got nothing back', author: 'JID' },
   { text: 'If you never knew what you wanted, how could you know what youre missing?', author: 'sophie meiers' },
   { text: 'Me miran mal y me tratan bien', author: 'Milo J' },
-  { text: 'DOnt you dare look at me that way', author: 'Laufey' },
+  { text: 'Dont you dare look at me that way', author: 'Laufey' },
   { text: 'If its my last dance underneath the moonlight', author: 'Action Bronson' },
   { text: 'It was a stormy winter. I watched the city burn', author: 'Yebba' },
   { text: 'And ever since I can remember, thats just the way it hurts', author: 'Yebba' },
@@ -69,7 +69,7 @@ const QUOTES: { text: string; author: string }[] = [
 
 ]
 
-const HOLD_MS = 2300
+const HOLD_MS = 2500
 const FADE_MS = 800
 const LAST_QUOTE_KEY = 'intro-last-quote'
 
