@@ -66,6 +66,28 @@ const QUOTES: { text: string; author: string }[] = [
   { text: 'Me, you and the bottom', author: 'Aries' },
   { text: 'I cant really see, Ive been in 2D', author: 'Letoa' },
   { text: 'Yeah, I left on a quest for serenity', author: 'Col3trane' },
+  { text: 'Understand why, probably just a habit', author: 'Aries' },
+  { text: 'No fear, no shame, matter of fact, lets get this straight', author: 'EARTHGANG' },
+  { text: 'Said the burdens more than yours to bear ', author: 'Samm Henshaw' },
+  { text: 'Wandering the streets all through the night', author: 'Phum Viphurit' },
+  { text: 'I thought that we were doing it again', author: 'Garbriel Garzon-Montano' },
+  { text: 'We on a quest with the tribe', author: 'Sheck Wes' },
+  { text: 'Go home now, SAYONARA', author: 'Aries' },
+  { text: 'And my mind on my vision, my mind on my mission', author: 'Towkio' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+  // { text: ' ', author: '' },
+
 
 
 ]
