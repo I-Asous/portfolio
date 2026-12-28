@@ -58,6 +58,15 @@ const QUOTES: { text: string; author: string }[] = [
   { text: 'The waves bring clarity', author: 'Tom Misch' },
   { text: 'Reality is really hard to see', author: 'MELODOWNZ' },
   { text: 'But never have no fear, Im always back again', author: 'Greentea Peng' },
+  { text: 'New watch the colors just spoke to me', author: 'Smino' },
+  { text: 'I left a couple oranges and a heart, that was that', author: 'Larry June' },
+  { text: 'They whisper in the night', author: 'Joji' },
+  { text: 'I want a better you, I want a better me', author: 'KILLY' },
+  { text: 'Wont stop, whats that?', author: 'Cordae' },
+  { text: 'Me, you and the bottom', author: 'Aries' },
+  { text: 'I cant really see, Ive been in 2D', author: 'Letoa' },
+  { text: 'Yeah, I left on a quest for serenity', author: 'Col3trane' },
+
 
 ]
 
